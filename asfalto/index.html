@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asfalto · demo</title>
+<title>Rocka Genco · aplicație demo</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -45,19 +45,19 @@ button{cursor:pointer}
 @media (max-width:560px){.brand-name span,.demo-tag,.roles .xl{display:none}.brand{flex:0 0 auto;gap:7px}.brand-name{font-size:19px;letter-spacing:.04em}.top{gap:8px;padding:8px 12px}.roles a{padding:8px 10px;font-size:13px}.sos{padding:8px 10px;font-size:13px}}
 </style>
 <header class="top">
-  <a class="brand" href="#harta" aria-label="Asfalto, demo">
+  <a class="brand" href="#harta" aria-label="Rocka Genco, aplicație demo">
     <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h2.600L11 28H3z" fill="#f59e0b"/><path d="M20 4h-2.600L21 28h8z" fill="#f59e0b"/><path d="M15.200 5h1.600v4h-1.600zM15 12h2v5h-2zM14.700 20h2.600v8h-2.600z" fill="#eef2f6"/></svg>
-    <span class="brand-name">ASFALTO<span>pentru Rocka Genco</span></span>
+    <span class="brand-name">ROCKA GENCO<span><i>Demo</i><em>Avaléya MediaWeb</em></span></span>
     <span class="demo-tag">demo</span>
   </a>
   <nav class="roles" aria-label="Alege rolul">
     <a href="#harta" id="tab-client" class="on">Client</a>
     <a href="#panou" id="tab-admin">Admin<span class="xl">istrator</span></a>
   </nav>
-  <button class="sos" id="btn-sos" type="button">Urgență</button>
+  <button class="sos" id="btn-sos" type="button" aria-label="Urgență"><span class="w">Urgență</span><span class="n">SOS</span></button>
 </header>
 <div class="lane" aria-hidden="true"></div>
-<div class="pitch">Demo · propunere pentru <b>Rocka Genco</b>, realizată de Avaléya MediaWeb</div>
+<div class="pitch"><b>Versiune demo</b> · date fictive, doar pentru prezentare</div>
 
 <main style="flex:1 1 auto;min-height:0;position:relative">
 
@@ -467,8 +467,8 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
         <div class="card-head"><h2>Încredere garantată</h2><small>Garanțiile noastre</small></div>
         <p>Dacă utilajul se defectează, îl înlocuim sau îl reparăm la fața locului, prin ateliere mobile, fără costuri pentru tine.</p>
         <ol class="steps3"><li><span><b>Suni la urgențe.</b> Răspundem luni–sâmbătă, 7:00–19:00.</span></li><li><span><b>Pleacă atelierul mobil.</b> Vine la lucrarea ta, oriunde în țară.</span></li><li><span><b>Reparăm sau înlocuim.</b> Fără costuri pentru tine.</span></li></ol>
-        <span class="eyebrow" style="display:block">Telefon de urgență</span>
-        <p class="bigphone num">0722 480 910</p>
+        <span class="eyebrow" style="display:block">Urgențe</span>
+        <p class="bigphone" style="font-size:22px;line-height:1.2">Apel direct din aplicație</p>
         <div class="foot" style="margin-top:14px"><button class="btn primary" id="btn-call" type="button">Sună acum</button><button class="btn" id="btn-steps" type="button">Detalii garanție</button></div>
         
       </div>
@@ -495,8 +495,8 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
         <div class="card-head"><h2>Contact</h2><small>Luni–sâmbătă, 7:00–19:00</small></div>
         <div class="contact">
           <div>
-            <dl class="spec"><dt>Firmă</dt><dd>Asfalto Utilaje SRL</dd><dt>Sediu</dt><dd>Bd. Preciziei 24, București</dd><dt>Telefon</dt><dd>0722 480 910</dd><dt>Email</dt><dd>dispecerat@asfalto.ro</dd></dl>
-            <div class="acts"><button class="mini yes" type="button" id="btn-call2">Sună</button><button class="mini" type="button" id="btn-wa">WhatsApp</button><button class="mini" type="button" id="btn-hq">Arată sediul pe hartă</button></div>
+            <dl class="spec"><dt>Firmă</dt><dd>Rocka Genco</dd><dt>Dispecerat</dt><dd>Apel și WhatsApp direct din aplicație</dd><dt>Acoperire</dt><dd>Toată țara</dd></dl>
+            <div class="acts"><button class="mini yes" type="button" id="btn-call2">Sună</button><button class="mini" type="button" id="btn-wa">WhatsApp</button><button class="mini" type="button" id="btn-hq" style="display:none">Arată sediul pe hartă</button></div>
           </div>
           <form id="c-form" novalidate>
             <div class="field" style="margin-top:0"><label for="m-name">Nume</label><input type="text" id="m-name" value="Andrei Popescu"></div>
@@ -507,7 +507,7 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
         </div>
       </div>
       <div class="card c4">
-        <div class="card-head"><h2>Asfalto pe telefon</h2><small>în curând</small></div>
+        <div class="card-head"><h2>Aplicația pe telefon</h2><small>în curând</small></div>
         <p style="font-size:14.5px">Aplicația va fi disponibilă în App Store și Google Play, cu notificări direct pe telefon și cu harta la îndemână pe șantier.</p>
         <div class="stores"><span class="store">App Store<small>în curând</small></span><span class="store">Google Play<small>în curând</small></span></div>
       </div>
@@ -958,6 +958,16 @@ input[type=range],.sw input{accent-color:var(--accent)}
 @media (max-width:760px){.svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.svc b{font-size:13px}.pitch{font-size:10px;letter-spacing:.06em}}
 .brand-name{display:grid;line-height:1}
 .brand-name span{display:block!important;font:700 10.5px/1.1 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-top:3px;white-space:nowrap}
+
+/* nume firmă + etichetă demo */
+.brand-name span{display:flex!important;align-items:center;gap:6px;color:#93a0ae;letter-spacing:.07em}
+.brand-name span i{font-style:normal;background:var(--accent);color:#14110a;border-radius:4px;padding:2px 5px 1.5px;letter-spacing:.14em;font-weight:800}
+.brand-name span em{font-style:normal}
+.pitch b{letter-spacing:.14em}
+@media (max-width:560px){.brand-name{font-size:17px;letter-spacing:.03em}.brand-name span{font-size:9.5px;gap:5px;letter-spacing:.05em}}
+.sos .n{display:none}
+@media (max-width:400px){.sos .w{display:none}.sos .n{display:inline}}
+@media (max-width:370px){.brand svg{display:none}}
 </style>
 <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-x" id="modal-x" type="button" aria-label="Închide">×</button><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -1699,7 +1709,7 @@ function fire(m) {
   S.log.unshift({ when: 'Azi, ' + hh, text: `Zona Galați · ${m.code} a ajuns în zonă`, who: `${z[2]} clienți anunțați` });
   if (!on.length) { toast('Freza a intrat în zona ta, dar anunțurile tale sunt oprite.'); renderAdmin(); return; }
   const via = S.ch.wa ? 'WhatsApp' : S.ch.push ? 'Notificare' : 'Email';
-  $('#notif').innerHTML = `<div class="notif-top"><span class="app" style="background:${S.ch.wa ? '#1faa59' : '#14181c'}"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 1a5.4 5.4 0 0 0-4.6 8.2L1 12l2.9-.9A5.4 5.4 0 1 0 6.5 1z" fill="#fff"/></svg></span><span>${via} · Asfalto</span><time>${hh}</time></div>
+  $('#notif').innerHTML = `<div class="notif-top"><span class="app" style="background:${S.ch.wa ? '#1faa59' : '#14181c'}"><svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 1a5.4 5.4 0 0 0-4.6 8.2L1 12l2.9-.9A5.4 5.4 0 1 0 6.5 1z" fill="#fff"/></svg></span><span>${via} · Rocka Genco</span><time>${hh}</time></div>
     <h3>O freză disponibilă se află în zona ta.</h3><p>${MODELS[m.model].name}, ${m.code}, la ${Math.round(m.dist)} km de Galați. Rezervă acum!</p>
     <div class="notif-act"><button type="button" class="btn primary" id="n-open">Vezi utilajul</button><button type="button" class="btn" id="n-close">Închide</button></div>
     <p class="meta">Trimis prin: ${on.map((k) => NAMES[k]).join(', ')}. ${z[2]} clienți cu acord din zona Galați au fost anunțați. Simulare demo, nu s-a trimis niciun mesaj real.</p>`;
@@ -1723,7 +1733,7 @@ const docNr = (c) => `D-${new Date(c.a).getFullYear()}-${c.nr.slice(2)}`;
 const nDays = (c) => Math.round((c.b - c.a) / dayMs) + 1;
 function contractDoc(c) {
   const m = machines[c.mid], M = MODELS[m.model], n = nDays(c);
-  return `<div class="doc"><h4>Contract de închiriere</h4><p>Generat automat din rezervare · nr. ${docNr(c)} · demo</p>
+  return `<div class="doc"><h4>Contract de închiriere</h4><p>Model demonstrativ, fără valoare juridică · nr. ${docNr(c)}</p>
     <dl><dt>Locatar</dt><dd>${esc(c.firma)}, CUI ${esc(c.cui)}</dd><dt>Reprezentant</dt><dd>${esc(c.pers)}</dd><dt>Utilaj</dt><dd>${M.name}, cod ${m.code}</dd><dt>Perioadă</dt><dd>${dLong(c.a)} – ${dLong(c.b)} (${n} ${n === 1 ? 'zi' : 'zile'})</dd>
     <dt>Lucrare</dt><dd>${esc(c.adresa)}</dd><dt>Material</dt><dd>${esc(c.material)}, adâncime ${esc(c.adanc)} cm, ${fmt(c.supr)} mp</dd><dt>Transport</dt><dd>${c.transport ? `Da, ${fmt(c.tcost)} lei` : 'Nu'}</dd><dt>Total estimat</dt><dd>${fmt(c.total)} lei</dd></dl>
     <h4 style="margin-top:14px">Anexă · fișa tehnică</h4>
@@ -1824,10 +1834,10 @@ function openBooking(m) {
 /* ---------- garanții și contact ---------- */
 const openSos = () => openModal(`<span class="eyebrow">Garanțiile noastre</span><h2 id="modal-title">Încredere garantată</h2>
   <p style="margin-top:10px">Dacă utilajul se defectează, îl înlocuim sau îl reparăm la fața locului, prin ateliere mobile, fără costuri pentru client.</p>
-  <h3>Telefon de urgență</h3><p class="phone num">0722 480 910</p>
+  <h3>Apel de urgență</h3><p>Butonul „Urgență 24/7” din aplicație te leagă direct de dispecerat.</p>
   <h3>Ce faci în caz de defecțiune</h3>
-  <ol class="steps-list"><li>Oprești utilajul și îl pui în siguranță.</li><li>Suni la numărul de urgență și spui codul utilajului.</li><li>Atelierul mobil pleacă spre tine; îi vezi poziția pe hartă.</li><li>Utilajul este reparat sau înlocuit, fără costuri.</li></ol>
-  <h3>Contact</h3><dl class="spec"><dt>Telefon și WhatsApp</dt><dd>0722 480 910</dd><dt>Email</dt><dd>dispecerat@asfalto.ro</dd><dt>Program</dt><dd>Luni–sâmbătă, 7:00–19:00</dd></dl>`);
+  <ol class="steps-list"><li>Oprești utilajul și îl pui în siguranță.</li><li>Apeși „Urgență 24/7” și spui codul utilajului.</li><li>Atelierul mobil pleacă spre tine; îi vezi poziția pe hartă.</li><li>Utilajul este reparat sau înlocuit, fără costuri.</li></ol>
+  <h3>Contact</h3><dl class="spec"><dt>Dispecerat</dt><dd>Apel și WhatsApp din aplicație</dd><dt>Program</dt><dd>Luni–sâmbătă, 7:00–19:00</dd></dl>`);
 $('#btn-sos').onclick = openSos;
 
 /* ---------- panoul de administrare ---------- */
@@ -2082,7 +2092,7 @@ function trailerSpec(key, tk) {
 }
 function carrierText(m, tk) {
   const M = MODELS[m.model], ts = trailerSpec(m.model, tk);
-  return `Transport utilaj ${m.code} · ${M.name}\nGreutate: ${ro(ts.t, 1)} t\nDimensiuni (L × l × H): ${M.dim}\nTrailer necesar: ${TRAILERS[ts.rec].name}, sarcină utilă ≥ ${ts.need} t\nGabarit: ${ts.gab}\nLoc de ridicare: ${m.city}, jud. ${m.jud} (GPS ${m.lat.toFixed(4)}, ${m.lon.toFixed(4)})\nContact firmă: 0722 480 910`;
+  return `Transport utilaj ${m.code} · ${M.name}\nGreutate: ${ro(ts.t, 1)} t\nDimensiuni (L × l × H): ${M.dim}\nTrailer necesar: ${TRAILERS[ts.rec].name}, sarcină utilă ≥ ${ts.need} t\nGabarit: ${ts.gab}\nLoc de ridicare: ${m.city}, jud. ${m.jud} (GPS ${m.lat.toFixed(4)}, ${m.lon.toFixed(4)})\nContact: dispeceratul Rocka Genco, din aplicație`;
 }
 function openCarrier(m, tk) {
   const txt = carrierText(m, tk);
