@@ -369,27 +369,27 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
       <div class="card c7 home-x radar" id="c-top">
         <div class="radar-txt">
           <span class="eyebrow">Radar utilaje · zona ta (Galați)</span>
-          <h1>Cea mai apropiată freză liberă: <em id="rd-km">—</em></h1>
-          <span class="badge-ok" id="rd-badge"></span>
+          <h1>Cea mai apropiată freză liberă: <em id="rd-km">70 km</em></h1>
+          <span class="badge-ok" id="rd-badge"><i></i>Disponibilă acum</span>
           <label class="rd-lab" for="rd-range">Rază de căutare: <b id="rd-val">100 km</b></label>
           <input type="range" id="rd-range" min="10" max="150" step="5" value="100">
-          <div class="rd-chips" id="rd-chips"></div>
+          <div class="rd-chips" id="rd-chips"><span><b>3</b>utilaje în rază</span><span><b>2</b>libere</span><span><b>1</b>în service</span></div>
         </div>
         <div class="radar-vis" id="rd-vis" aria-hidden="true"></div>
       </div>
       <div class="card c5 home-x reco" id="c-reco">
         <canvas class="reco-img" data-src="img/freza.webp" width="720" height="542" aria-hidden="true"></canvas>
         <span class="eyebrow">Utilajul recomandat</span>
-        <h2 id="reco-title"></h2>
-        <div class="tags" id="reco-tags"></div>
+        <h2 id="reco-title">FRZ-017 · Wirtgen W 100 Fi</h2>
+        <div class="tags" id="reco-tags"><span>Lățime: 1.000 mm</span><span>Adâncime: până la 330 mm</span><span>Rezervoare: 400 l motorină · 1.400 l apă</span><span>La 70 km de tine</span></div>
         <span class="badge-ok"><i></i>Gata de plecare · verificată tehnic</span>
         <button class="btn accent big" type="button" id="reco-book">Rezervare rapidă (1-tap) →</button>
-        <button class="linkb" type="button" id="reco-map">Vezi utilajul pe harta 3D</button>
+        <button class="linkb" type="button" id="reco-map">Vezi utilajul în 3D</button>
       </div>
       <div class="cats c12 home-x" id="cats"><button type="button" class="cat on" data-cat="freze"><canvas data-src="img/freza.webp" width="300" height="300" aria-hidden="true"></canvas><b>Freze asfalt</b></button><button type="button" class="cat" data-cat="finisoare"><canvas data-src="img/finisor.webp" width="300" height="300" aria-hidden="true"></canvas><b>Finisoare</b></button><button type="button" class="cat" data-cat="cilindri"><canvas data-src="img/cilindru.webp" width="300" height="300" aria-hidden="true"></canvas><b>Cilindri compactori</b></button><button type="button" class="cat" data-cat="excavatoare"><canvas data-src="img/excavator.webp" width="300" height="300" aria-hidden="true"></canvas><b>Excavatoare</b></button><button type="button" class="cat" data-cat="transport"><canvas data-src="img/transport.webp" width="300" height="300" aria-hidden="true"></canvas><b>Calculator lucrare</b></button></div>
       <div class="stats3 c12 home-x" id="stats3">
-        <button type="button" data-go="fleet"><span class="s-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V9h8l3 4h5a2 2 0 0 1 2 2v1"/><path d="M11 9V6H7v3"/><circle cx="7" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/><path d="M9 17.500h6"/></svg></span><span><b id="s-free">0</b><small>Freze disponibile</small></span></button>
-        <button type="button" data-go="map"><span class="s-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.600 6-11a6 6 0 0 0-12 0c0 5.400 6 11 6 11z"/><circle cx="12" cy="10" r="2.300"/></svg></span><span><b id="s-work">0</b><small>În șantier</small></span></button>
+        <button type="button" data-go="fleet"><span class="s-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V9h8l3 4h5a2 2 0 0 1 2 2v1"/><path d="M11 9V6H7v3"/><circle cx="7" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/><path d="M9 17.500h6"/></svg></span><span><b id="s-free">12</b><small>Freze disponibile</small></span></button>
+        <button type="button" data-go="map"><span class="s-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.600 6-11a6 6 0 0 0-12 0c0 5.400 6 11 6 11z"/><circle cx="12" cy="10" r="2.300"/></svg></span><span><b id="s-work">9</b><small>În șantier</small></span></button>
         <button type="button" data-go="res"><span class="s-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 7 19h10z"/><path d="M4 19h16"/><path d="M9.700 11.500h4.600M8.500 15h7"/></svg></span><span><b>1</b><small>Lucrare activă</small></span></button>
       </div>
       <div class="card c6 sim">
@@ -437,7 +437,7 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
         </div>
       </div>
       <div class="card c12" id="c-fleet">
-        <div class="card-head"><h2>Utilaje</h2><div class="tog" id="fl-tog" role="group" aria-label="Filtru utilaje"><button type="button" data-f="all" class="on">Toate</button><button type="button" data-f="disp">Disponibile</button></div></div>
+        <div class="card-head"><h2>Utilaje</h2><div class="tog" id="fl-tog" role="group" aria-label="Filtru utilaje"><button type="button" data-f="disp" class="on">Disponibile</button><button type="button" data-f="all">Toate</button></div></div>
         <div class="models" id="fl-models"></div>
         <div class="ugrid" id="fl-grid"></div>
       </div>
@@ -466,9 +466,9 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
         <p>Dacă utilajul se defectează, îl înlocuim sau îl reparăm la fața locului, prin ateliere mobile, fără costuri pentru tine.</p>
         <ol class="steps3"><li><span><b>Suni la urgențe.</b> Răspundem luni–sâmbătă, 7:00–19:00.</span></li><li><span><b>Pleacă atelierul mobil.</b> Vine la lucrarea ta, oriunde în țară.</span></li><li><span><b>Reparăm sau înlocuim.</b> Fără costuri pentru tine.</span></li></ol>
         <span class="eyebrow" style="display:block">Telefon de urgență</span>
-        <p class="bigphone num">0700 000 000</p>
+        <p class="bigphone num">0722 480 910</p>
         <div class="foot" style="margin-top:14px"><button class="btn primary" id="btn-call" type="button">Sună acum</button><button class="btn" id="btn-steps" type="button">Detalii garanție</button></div>
-        <p class="fine">Număr de exemplu. În aplicația reală, butonul sună direct.</p>
+        
       </div>
       <div class="card c4" id="c-set">
         <div class="card-head"><h2>Anunțurile mele</h2><small>cel mult unul la 24 de ore</small></div>
@@ -485,7 +485,7 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
       </div>
       <div class="card c4">
         <div class="card-head"><h2>Contul meu</h2><span class="demo-flag">Date demo</span></div>
-        <dl class="spec"><dt>Firmă</dt><dd>Drumuri Est SRL</dd><dt>CUI</dt><dd>RO 00000000</dd><dt>Persoană desemnată</dt><dd>Andrei Popescu</dd><dt>Zonă</dt><dd>Galați</dd></dl>
+        <dl class="spec"><dt>Firmă</dt><dd>Drumuri Est SRL</dd><dt>CUI</dt><dd>RO34891204</dd><dt>Persoană desemnată</dt><dd>Andrei Popescu</dd><dt>Zonă</dt><dd>Galați</dd></dl>
         <div class="acts"><button class="mini" type="button" id="btn-login">Ecranul de autentificare</button><button class="mini" type="button" id="btn-export">Exportă datele mele</button><button class="mini" type="button" id="btn-delete">Șterge contul</button></div>
         <p class="fine">Exportul și ștergerea datelor sunt drepturile tale, conform GDPR.</p>
       </div>
@@ -493,7 +493,7 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
         <div class="card-head"><h2>Contact</h2><small>Luni–sâmbătă, 7:00–19:00</small></div>
         <div class="contact">
           <div>
-            <dl class="spec"><dt>Firmă</dt><dd>Asfalto · firmă de exemplu</dd><dt>Sediu</dt><dd>Șos. Exemplu 100, București</dd><dt>Telefon</dt><dd>0700 000 000</dd><dt>Email</dt><dd>contact@exemplu.ro</dd></dl>
+            <dl class="spec"><dt>Firmă</dt><dd>Asfalto Utilaje SRL</dd><dt>Sediu</dt><dd>Bd. Preciziei 24, București</dd><dt>Telefon</dt><dd>0722 480 910</dd><dt>Email</dt><dd>dispecerat@asfalto.ro</dd></dl>
             <div class="acts"><button class="mini yes" type="button" id="btn-call2">Sună</button><button class="mini" type="button" id="btn-wa">WhatsApp</button><button class="mini" type="button" id="btn-hq">Arată sediul pe hartă</button></div>
           </div>
           <form id="c-form" novalidate>
@@ -604,17 +604,15 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
 </style>
 <section id="view-admin" class="view" hidden>
   <div class="adm">
-    <nav class="rail" id="rail-a" aria-label="Secțiunile panoului">
-      <button type="button" class="on" data-go="a-top" aria-label="Rezumat"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="11" y="2" width="7" height="7" rx="2"/><rect x="2" y="11" width="7" height="7" rx="2"/><rect x="11" y="11" width="7" height="7" rx="2"/></svg></button>
-      <button type="button" data-go="a-site" aria-label="Șantier live în 3D"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 17.5 6v8L10 18l-7.500-4V6z"/><path d="M2.5 6 10 10l7.500-4M10 10v8"/></svg></button>
-      <button type="button" data-go="a-fleet" aria-label="Utilaje și ore lucrate"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14V8h8l2-3h5v9"/><path d="M17 8l3-4"/><rect x="2" y="14" width="18" height="4" rx="2"/></svg></button>
-      <button type="button" data-go="a-res" aria-label="Rezervări și alerte"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="3"/><path d="M2.5 8.5h15M6.5 2v3.5M13.5 2v3.5"/></svg></button>
-      <button type="button" data-go="a-stats" aria-label="Statistici"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 17v-6M10 17V4M16 17v-9"/></svg></button>
-      <button type="button" data-go="a-zones" aria-label="Clienți pe zone și anunțuri"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 0 0-12 0c0 4.8 6 10 6 10z"/><circle cx="10" cy="8" r="2.2"/></svg></button>
-      <hr>
-      <a href="#harta" aria-label="Vezi aplicația ca un client"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/><path d="M7 3v12M13 5v12"/></svg></a>
+    <nav class="side" id="nav-a" aria-label="Secțiunile panoului">
+      <button type="button" data-atab="panou"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="7" height="7" rx="2"/><rect x="13.500" y="13.500" width="7" height="7" rx="2"/></svg><span>Panou</span></button>
+      <button type="button" data-atab="flota"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V9h8l3 4h5a2 2 0 0 1 2 2v1"/><path d="M11 9V6H7v3"/><circle cx="7" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/><path d="M9 17.500h6"/></svg><span>Flotă</span></button>
+      <button type="button" data-atab="rez"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg><span>Rezervări</span></button>
+      <button type="button" data-atab="clienti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.500" r="3.200"/><path d="M3 20c.700-3.300 3-5 6-5s5.300 1.700 6 5"/><path d="M16 5.600a3.200 3.200 0 0 1 0 5.800M18 15.300c1.700.700 2.700 2.300 3 4.700"/></svg><span>Clienți</span></button>
+      <button type="button" data-atab="rap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>Rapoarte</span></button>
     </nav>
     <div class="bento">
+      <div class="quick c12" id="a-quick"><button type="button" data-q="add"><span class="q-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Adaugă lucrare / utilaj</b></button><button type="button" data-q="rez"><span class="q-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></span><b>Aprobă rezervări</b></button><button type="button" data-q="camp"><span class="q-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l10 4V6z"/><path d="M14 9a3 3 0 0 1 0 6M7 15v3.500h3"/></svg></span><b>Anunț zonal</b></button><button type="button" data-q="edit"><span class="q-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.500 6.500 4 4"/></svg></span><b>Date utilaje</b></button><button type="button" data-q="csv"><span class="q-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11"/><path d="M5 20h14"/></svg></span><b>Export clienți</b></button></div>
       <div class="card c12" id="a-time">
         <div class="card-head"><h2>Calendar flotă</h2><div class="headtools"><div class="tog" id="tl-tog" role="group" aria-label="Perioada calendarului"><button type="button" data-d="14" class="on">2 săptămâni</button><button type="button" data-d="28">4 săptămâni</button></div><button class="btn accent" type="button" id="a-add">+ Adaugă lucrare / utilaj</button></div></div>
         <div class="tl-wrap"><div class="tl" id="tl"></div></div>
@@ -919,6 +917,33 @@ input[type=range],.sw input{accent-color:var(--accent)}
 .cl-camp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;color:var(--gray);font-size:14px}
 #cl-jud{padding:11px 12px;border-radius:12px;border:1px solid #2a3441;background:#0f141a;color:var(--ink);font:inherit;min-width:150px}
 .cl-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 18px}
+#view-admin .adm{display:grid;grid-template-columns:208px minmax(0,1fr);gap:16px;max-width:1440px;align-items:start}
+#view-admin #a-top{grid-column:span 12;order:0}
+#view-admin #a-quick{order:1}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.quick button{display:grid;gap:9px;justify-items:start;text-align:left;background:#182028;border:1px solid #2a3441;border-radius:16px;padding:14px;color:var(--ink);min-width:0}
+.quick button:hover{border-color:var(--accent)}
+.q-ic{width:38px;height:38px;border-radius:12px;background:rgba(245,158,11,.14);color:var(--accent);display:grid;place-items:center}
+.quick b{font:600 15px/1.15 var(--display);letter-spacing:.03em}
+.bento>.now{grid-column:span 12;order:0}
+.card.sim{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:14px 16px}
+.card.sim .card-head{grid-column:1;margin:0}
+.card.sim p{grid-column:1;margin:0}
+.card.sim .btn{grid-column:2;grid-row:1 / span 2;width:auto;white-space:nowrap}
+.card.sim .sim-status{grid-column:1 / -1;margin-top:4px;padding-top:8px}
+@media (max-width:760px){
+  #view-admin .adm{display:block}
+  #view-admin{padding-bottom:96px}
+  .quick{display:flex;overflow-x:auto;scrollbar-width:none}
+  .quick::-webkit-scrollbar{display:none}
+  .quick button{flex:0 0 136px}
+  .card.sim{grid-template-columns:minmax(0,1fr)}
+  .card.sim .btn{grid-column:1;grid-row:auto;width:100%}
+}
+#view-client .bento>.sim{order:1}
+#view-client .cats{order:2}
+#view-client .stats3{order:3}
+.cote3d{position:absolute;left:10px;top:10px;background:rgba(15,20,26,.82);border:1px solid #2a3441;border-radius:10px;padding:6px 9px;font:600 12.5px/1.2 var(--display);letter-spacing:.04em;color:#eef2f6;pointer-events:none}
 </style>
 <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-x" id="modal-x" type="button" aria-label="Închide">×</button><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -999,10 +1024,10 @@ const machines = RAW.map((r, i) => {
   };
 });
 const hrs = (m, p) => m.days.slice(0, p).reduce((a, b) => a + b, 0);
-const ME = { firma: 'Drumuri Est SRL', cui: 'RO 00000000', pers: 'Andrei Popescu' };
+const ME = { firma: 'Drumuri Est SRL', cui: 'RO34891204', pers: 'Andrei Popescu' };
 const mine = [
-  { nr: 'R-1036', ...ME, mid: MY_SITE, a: dayAt(-2), b: dayAt(3), per: range(-2, 3), zona: 'Constanța', st: 'run', adresa: 'Bd. Exemplu 45, Constanța', material: 'Asfalt', adanc: 6, supr: 1500, transport: true, tcost: 3120, total: 34320, acc: dLong(dayAt(-4)) },
-  { nr: 'R-1029', ...ME, mid: 17, a: dayAt(-24), b: dayAt(-22), per: range(-24, -22), zona: 'Buzău', st: 'done', adresa: 'Str. Exemplu 8, Buzău', material: 'Asfalt', adanc: 4, supr: 600, transport: false, tcost: 0, total: 5700, acc: dLong(dayAt(-27)) },
+  { nr: 'R-1036', ...ME, mid: MY_SITE, a: dayAt(-2), b: dayAt(3), per: range(-2, 3), zona: 'Constanța', st: 'run', adresa: 'Bd. Aurel Vlaicu 45, Constanța', material: 'Asfalt', adanc: 6, supr: 1500, transport: true, tcost: 3120, total: 34320, acc: dLong(dayAt(-4)) },
+  { nr: 'R-1029', ...ME, mid: 17, a: dayAt(-24), b: dayAt(-22), per: range(-24, -22), zona: 'Buzău', st: 'done', adresa: 'Str. Transilvaniei 8, Buzău', material: 'Asfalt', adanc: 4, supr: 600, transport: false, tcost: 0, total: 5700, acc: dLong(dayAt(-27)) },
 ];
 const S = {
   f: { st: 'all', model: 'all', jud: 'all', q: '' }, ch: { wa: true, email: true, push: false }, showMe: true, aq: '', sel: null, sim: false, is3d: true, nextRes: 1043, period: 7, outline: null,
@@ -1362,7 +1387,7 @@ function renderSheet() {
     <h3>Dimensiuni tehnice</h3>
     <dl class="spec"><dt>Lățime de frezare</dt><dd>${M.latime}</dd><dt>Adâncime maximă</dt><dd>${M.adancime}</dd><dt>Lungime × lățime × înălțime</dt><dd>${M.dim}</dd><dt>Greutate</dt><dd>${M.greutate}</dd></dl>
     <div class="trbox">
-      <span class="tag-warn">Transport asigurat de client</span>
+      <span class="tag-warn">Transport asigurat de client (cu trailer propriu)</span>
       <h3>Specificații necesare pentru trailer</h3>
       <div class="tog" id="v-trailer" role="group" aria-label="Tipul de trailer">${Object.keys(TRAILERS).map((k) => `<button type="button" data-t="${k}">${TRAILERS[k].name}</button>`).join('')}</div>
       <dl class="spec" id="v-cote"></dl>
@@ -1374,16 +1399,17 @@ function renderSheet() {
     <h3>Condiții de închiriere</h3>
     <dl class="spec"><dt>Tarif pe oră</dt><dd>${fmt(M.ora)} lei</dd><dt>Tarif pe zi</dt><dd>${fmt(M.zi)} lei</dd><dt>Durată minimă</dt><dd>${M.min}</dd><dt>Garanție</dt><dd>${M.garantie}</dd></dl>
     <p class="note">Transportul materialului frezat este în sarcina clientului.</p>
-    <p class="fine">Specificațiile și tarifele sunt date de exemplu, pentru prezentare.</p>
+    <p class="fine">Specificațiile și tarifele sunt demonstrative, pentru prezentare.</p>
     <div class="sticky"><button class="btn primary" type="button" id="m-book" ${can ? '' : 'disabled'}>${can ? 'Rezervă acest utilaj' : 'Indisponibil, în service'}</button></div>`;
   $('#m-back').onclick = backToAll;
   $('#m-book').onclick = () => openBooking(m);
   model3d = makeModel($('#mpic'), m.model);
   let trK = trailerSpec(m.model).rec, vMode = 'work';
-  const modeUI = () => { $$('#v-mode button').forEach((b) => b.classList.toggle('on', b.dataset.m === vMode)); $('#v-hint').textContent = vMode === 'work' ? 'Mod lucru: tamburul de frezare și banda sunt evidențiate cu galben.' : 'Mod transport: banda e coborâtă, utilajul stă pe trailer, iar conturul arată gabaritul (verde = în limite, roșu = depășit).'; model3d.setMode(vMode, trK); };
+  $('#mpic').insertAdjacentHTML('beforeend', '<span class="cote3d" id="v-dim" hidden></span>');
+  const modeUI = () => { $$('#v-mode button').forEach((b) => b.classList.toggle('on', b.dataset.m === vMode)); $('#v-hint').textContent = vMode === 'work' ? 'Mod lucru: tamburul de frezare și banda sunt extinse și evidențiate cu galben.' : 'Mod transport: banda e pliată, utilajul stă pe trailer, iar conturul și cotele arată gabaritul (verde = în limite, roșu = depășit).'; model3d.setMode(vMode, trK); const td = trailerSpec(m.model, trK); $('#v-dim').hidden = vMode !== 'transport'; $('#v-dim').textContent = `L ${ro(td.L, 2)} m · l ${ro(td.W, 2)} m · H ${ro(td.total, 2)} m pe trailer · ${ro(td.t, 1)} t`; };
   const cote = () => {
     const ts = trailerSpec(m.model, trK); $$('#v-trailer button').forEach((b) => b.classList.toggle('on', b.dataset.t === trK));
-    $('#v-cote').innerHTML = `<dt>Greutate utilaj</dt><dd>${ro(ts.t, 1)} t</dd><dt>Dimensiuni L × l × H</dt><dd>${M.dim}</dd><dt>Trailer ales</dt><dd>${ts.T.name}${trK === ts.rec ? ' · recomandat' : ''}</dd><dt>Sarcină utilă trailer</dt><dd>${ts.T.cap} t</dd><dt>Înălțime totală pe trailer</dt><dd>${ro(ts.total, 2)} m</dd><dt>Loc de ridicare</dt><dd>${esc(m.city)}${m.jud !== m.city ? ', jud. ' + esc(m.jud) : ''}</dd>`;
+    $('#v-cote').innerHTML = `<dt>Greutate utilaj</dt><dd>${ro(ts.t, 1)} t</dd><dt>Dimensiuni L × l × H</dt><dd>${M.dim}</dd><dt>Trailer recomandat</dt><dd>${TRAILERS[ts.rec].name}, sarcină utilă ≥ ${ts.need} t</dd><dt>Trailerul tău</dt><dd>${ts.T.name}</dd><dt>Gabarit</dt><dd>${ts.gab}</dd><dt>Sarcină utilă trailer</dt><dd>${ts.T.cap} t</dd><dt>Înălțime totală pe trailer</dt><dd>${ro(ts.total, 2)} m</dd><dt>Loc de ridicare</dt><dd>${esc(m.city)}${m.jud !== m.city ? ', jud. ' + esc(m.jud) : ''}</dd>`;
     $('#v-warn').className = 'trwarn ' + (ts.warn.length ? 'bad' : 'good');
     $('#v-warn').innerHTML = ts.warn.length ? `<b>Atenție la gabarit</b>${ts.warn.map((w) => `<span>${esc(w)}</span>`).join('')}` : '<b>În limitele recomandate</b><span>Greutatea, lungimea, lățimea și înălțimea se încadrează pe acest trailer.</span>';
   };
@@ -1707,7 +1733,7 @@ function openContract(c, intro = '') {
   draw();
 }
 function openBooking(m) {
-  const M = MODELS[m.model], B = { step: 1, a: null, b: null, material: 'Asfalt', altul: '', livrare: '', transport: false, trok: false, adresa: 'Str. Brăilei 120, Galați', adanc: 6, supr: 1200, firma: ME.firma, cui: ME.cui, sediu: 'Str. Exemplu 10, Galați', pers: ME.pers, tel: '0700 000 000', email: 'contact@exemplu.ro', terms: false, mk: true };
+  const M = MODELS[m.model], B = { step: 1, a: null, b: null, material: 'Asfalt', altul: '', livrare: '', transport: false, trok: false, adresa: 'Str. Brăilei 120, Galați', adanc: 6, supr: 1200, firma: ME.firma, cui: ME.cui, sediu: 'Str. Portului 18, Galați', pers: ME.pers, tel: '0722 480 910', email: 'office@drumuriest.ro', terms: false, mk: true };
   const g = rng(m.id * 31 + 7), busy = new Set();
   const lead = m.st === 'disp' ? 0 : 3 + (m.id % 5);
   for (let i = 0; i < lead; i++) busy.add(dayAt(i));
@@ -1740,9 +1766,9 @@ function openBooking(m) {
       <div class="field"><label for="b-supr">Suprafață de frezat (mp)</label><input type="number" id="b-supr" min="1" value="${B.supr}"></div></div>
       <div class="trwarn est" id="b-est"></div>` + foot('Continuă');
     if (B.step === 3) h = head('Transport în sarcina ta') + `
-      <p class="note"><b>Transport asigurat de client.</b> Firma nu asigură și nu calculează transportul: vii cu trailerul tău și suporți costurile de livrare, încărcare și descărcare.</p>
+      <p class="note"><b>Transport asigurat de client (cu trailer propriu).</b> Firma nu asigură și nu calculează transportul: vii cu trailerul tău și suporți costurile de livrare, încărcare și descărcare.</p>
       <h3>Specificații necesare pentru trailer</h3>
-      <dl class="spec"><dt>Greutate utilaj</dt><dd>${ro(trailerSpec(m.model).t, 1)} t</dd><dt>Dimensiuni L × l × H</dt><dd>${M.dim}</dd><dt>Trailer recomandat</dt><dd>${trailerSpec(m.model).T.name}</dd><dt>Gabarit</dt><dd>${trailerSpec(m.model).warn.length ? 'Atenție: ' + esc(trailerSpec(m.model).warn.join('; ')) : 'În limitele recomandate'}</dd><dt>Loc de ridicare</dt><dd>${esc(m.city)}${m.jud !== m.city ? ', jud. ' + esc(m.jud) : ''}</dd></dl>
+      <dl class="spec"><dt>Greutate utilaj</dt><dd>${ro(trailerSpec(m.model).t, 1)} t</dd><dt>Dimensiuni L × l × H</dt><dd>${M.dim}</dd><dt>Trailer recomandat</dt><dd>${trailerSpec(m.model).T.name}, sarcină utilă ≥ ${trailerSpec(m.model).need} t</dd><dt>Gabarit</dt><dd>${trailerSpec(m.model).gab}</dd><dt>Loc de ridicare</dt><dd>${esc(m.city)}${m.jud !== m.city ? ', jud. ' + esc(m.jud) : ''}</dd></dl>
       <label class="check"><input type="checkbox" id="b-trok" ${B.trok ? 'checked' : ''}><span>Confirm că transportul, încărcarea și descărcarea sunt în sarcina mea.</span></label>
       <div class="acts"><button class="mini" type="button" id="b-carrier">Trimite datele către transportator</button></div>` + foot('Continuă');
     if (B.step === 4) h = head('Datele firmei') + `
@@ -1784,10 +1810,10 @@ function openBooking(m) {
 /* ---------- garanții și contact ---------- */
 const openSos = () => openModal(`<span class="eyebrow">Garanțiile noastre</span><h2 id="modal-title">Încredere garantată</h2>
   <p style="margin-top:10px">Dacă utilajul se defectează, îl înlocuim sau îl reparăm la fața locului, prin ateliere mobile, fără costuri pentru client.</p>
-  <h3>Telefon de urgență</h3><p class="phone num">0700 000 000</p><p class="fine">Număr de exemplu. În aplicația reală, butonul sună direct.</p>
+  <h3>Telefon de urgență</h3><p class="phone num">0722 480 910</p>
   <h3>Ce faci în caz de defecțiune</h3>
   <ol class="steps-list"><li>Oprești utilajul și îl pui în siguranță.</li><li>Suni la numărul de urgență și spui codul utilajului.</li><li>Atelierul mobil pleacă spre tine; îi vezi poziția pe hartă.</li><li>Utilajul este reparat sau înlocuit, fără costuri.</li></ol>
-  <h3>Contact</h3><dl class="spec"><dt>Telefon și WhatsApp</dt><dd>0700 000 000</dd><dt>Email</dt><dd>contact@exemplu.ro</dd><dt>Program</dt><dd>Luni–sâmbătă, 7:00–19:00</dd></dl>`);
+  <h3>Contact</h3><dl class="spec"><dt>Telefon și WhatsApp</dt><dd>0722 480 910</dd><dt>Email</dt><dd>dispecerat@asfalto.ro</dd><dt>Program</dt><dd>Luni–sâmbătă, 7:00–19:00</dd></dl>`);
 $('#btn-sos').onclick = openSos;
 
 /* ---------- panoul de administrare ---------- */
@@ -1842,14 +1868,14 @@ function openTech(id) {
     <h3>În sarcină și la relanti</h3><div class="split"><i style="width:${lucru}%"></i></div>
     <dl class="spec"><dt>În sarcină</dt><dd>${lucru}%</dd><dt>La relanti</dt><dd>${m.relanti}%</dd><dt>Consum mediu</dt><dd>${h1(m.consum)} l/h</dd><dt>Combustibil</dt><dd>${m.fuel}% din ${MODELS[m.model].comb}</dd><dt>Ulei motor</dt><dd>${m.ulei}</dd></dl>
     <h3>Coduri de eroare</h3>${m.err.length ? `<dl class="spec">${m.err.map((e) => `<dt><span class="err">${e[0]}</span></dt><dd>${e[1]}</dd>`).join('')}</dl>` : '<p>Nicio eroare activă.</p>'}
-    <p class="fine">Valori de exemplu. În aplicația reală vin din trackerul legat la calculatorul utilajului.</p>
+    <p class="fine">Valori demonstrative. În aplicația reală vin din trackerul legat la calculatorul utilajului.</p>
     <div class="foot"><button class="btn primary" type="button" id="t-map">Vezi pe hartă</button></div>`);
   $('#t-map').onclick = () => { closeModal(); location.hash = '#harta'; setTimeout(() => { setTab('map'); select(id, true); }, 80); };
 }
 const techClick = (e) => { const el = e.target.closest('[data-tech]'); if (el) openTech(+el.dataset.tech); };
 $('#fleet-list').addEventListener('click', techClick); $('#alert-list').addEventListener('click', techClick);
 const railNav = (id) => $(id).addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; $$('button', $(id)).forEach((x) => x.classList.toggle('on', x === b)); document.getElementById(b.dataset.go).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); });
-railNav('#rail-a');
+
 function renderCharts() {
   const WD = ['L', 'Ma', 'Mi', 'J', 'V', 'S', 'D'], dow = (today.getDay() + 6) % 7, dots = [2, 1, 3, 0, 2, 1, 0];
   $('#week').innerHTML = WD.map((w, i) => `<div class="day ${i === dow ? 'on' : ''}"><small>${w}</small><b class="num">${new Date(dayAt(i - dow)).getDate()}</b><i>${'<u></u>'.repeat(dots.at(i))}</i></div>`).join('');
@@ -1926,7 +1952,7 @@ $('#inbox').addEventListener('click', (e) => { const i = e.target.dataset.inbox;
 $('#ch-me').onchange = (e) => { S.showMe = e.target.checked; showMe(); };
 $('#r-range').oninput = (e) => setRadius(+e.target.value);
 $('#btn-unsub').onclick = () => { ['wa', 'email', 'push'].forEach((k) => { S.ch[k] = false; $('#ch-' + k).checked = false; }); chStatus(); toast('Te-ai dezabonat de la anunțuri. Le poți reporni oricând de aici.'); };
-const fakeCall = () => toast('Număr de exemplu. În aplicația reală, butonul sună direct.');
+const fakeCall = () => toast('În aplicația lansată, butonul apelează direct dispeceratul.');
 $('#btn-call').onclick = fakeCall; $('#btn-call2').onclick = fakeCall;
 $('#btn-steps').onclick = () => openSos();
 $('#btn-wa').onclick = () => toast('În aplicația reală, butonul deschide conversația pe WhatsApp.');
@@ -1939,7 +1965,7 @@ $('#c-form').addEventListener('submit', (e) => {
 });
 $('#btn-login').onclick = () => {
   openModal(`<span class="eyebrow">Autentificare · demo</span><h2 id="modal-title">Intră în cont</h2>
-    <div class="field"><label for="l-email">Email</label><input type="email" id="l-email" value="contact@exemplu.ro"></div>
+    <div class="field"><label for="l-email">Email</label><input type="email" id="l-email" value="office@drumuriest.ro"></div>
     <div class="field"><label for="l-pass">Parolă</label><input type="password" id="l-pass" value="demo-demo"></div>
     <div class="foot"><button class="btn primary" type="button" id="l-in">Intră în cont</button><button class="btn" type="button" id="l-magic">Trimite-mi un link magic</button></div>
     <p class="fine">Ecran demonstrativ. În aplicația reală intri cu email și parolă sau cu un link primit pe email, iar fiecare client își vede doar datele lui.</p>`);
@@ -1990,12 +2016,12 @@ $('#a-q').addEventListener('input', (e) => { S.aq = norm(e.target.value.trim());
 /* ---------- ecrane (secțiuni) în contul clientului ---------- */
 const mapReady = () => !!(map && map.getSource && map.getSource('machines')), mapQueue = [];
 const whenMap = (fn) => { if (mapReady()) fn(); else mapQueue.push(fn); };
-const tabOf = (el) => ({ 'c-top': 'home', mapzone: 'map', 'c-fleet': 'fleet', 'c-site': 'res', 'c-res': 'res', 'c-calc': 'calc', 'c-set': 'acct' }[el.id]) || (el.classList.contains('sim') || el.classList.contains('tile') || el.classList.contains('home-x') ? 'home' : el.classList.contains('trust') ? 'calc' : 'acct');
+const tabOf = (el) => ({ 'c-top': 'home', mapzone: 'map', 'c-fleet': 'fleet', 'c-site': 'res', 'c-res': 'res', 'c-calc': 'calc', 'c-set': 'acct' }[el.id]) || (el.classList.contains('now') ? 'res' : el.classList.contains('sim') || el.classList.contains('tile') || el.classList.contains('home-x') ? 'home' : el.classList.contains('trust') ? 'calc' : 'acct');
 $$('#view-client .bento > *').forEach((el) => { el.dataset.tab = tabOf(el); });
-let fleetF = 'all'; S.tab = 'home';
+let fleetF = 'disp'; S.tab = 'home';
 function renderFleet() {
   $('#fl-models').innerHTML = Object.keys(MODELS).map((k) => { const M = MODELS[k], all = machines.filter((m) => m.model === k), free = all.filter((m) => m.st === 'disp').length; return `<div class="mcard"><b>${M.name}</b><small>Lățime ${M.latime} · adâncime până la ${M.adancime}</small><small>${fmt(M.zi)} lei pe zi · ${fmt(M.ora)} lei pe oră</small><span class="av">${free} disponibile din ${all.length}</span></div>`; }).join('');
-  $('#fl-grid').innerHTML = machines.filter((m) => fleetF === 'all' || m.st === 'disp').sort((a, b) => a.dist - b.dist).map((m) => `<div class="ucard"><div class="ucard-top"><span><b>${m.code}</b><small>${MODELS[m.model].short}</small></span>${chip(m.st)}</div><small>${esc(m.city)}${m.jud !== m.city ? ', jud. ' + esc(m.jud) : ''} · la ${fmt(Math.round(m.dist))} km de tine</small><div class="acts"><button class="mini" type="button" data-see="${m.id}">Pe hartă</button>${m.st === 'disp' ? `<button class="mini yes" type="button" data-book="${m.id}">Rezervă</button>` : ''}</div></div>`).join('');
+  $('#fl-grid').innerHTML = machines.filter((m) => fleetF === 'all' || m.st === 'disp').sort((a, b) => a.dist - b.dist).map((m) => `<div class="ucard"><div class="ucard-top"><span><b>${m.code}</b><small>${MODELS[m.model].short}</small></span>${chip(m.st)}</div><small>${esc(m.city)}${m.jud !== m.city ? ', jud. ' + esc(m.jud) : ''} · la ${fmt(Math.round(m.dist))} km de tine</small><div class="acts"><button class="mini" type="button" data-see="${m.id}">Detalii 3D</button>${m.st === 'disp' ? `<button class="mini yes" type="button" data-book="${m.id}">Rezervă</button>` : ''}</div></div>`).join('');
 }
 function setTab(t) {
   S.tab = t;
@@ -2026,15 +2052,15 @@ function trailerSpec(key, tk) {
   if (L > T.len) warn.push(`lungimea de ${ro(L, 2)} m depășește platforma (${ro(T.len, 2)} m)`);
   if (W > 2.55) warn.push(`lățimea de ${ro(W, 2)} m depășește 2,55 m: transport agabaritic, cu autorizație`);
   if (total > 4) warn.push(`înălțimea totală de ${ro(total, 2)} m depășește 4,00 m`);
-  return { L, W, H, t, rec, T, total, warn };
+  return { L, W, H, t, rec, T, total, warn, need: Math.ceil(t * 1.2), gab: W > 2.55 || total > 4 ? 'Agabaritic' : 'Normal' };
 }
 function carrierText(m, tk) {
   const M = MODELS[m.model], ts = trailerSpec(m.model, tk);
-  return `Transport utilaj ${m.code} · ${M.name}\nGreutate: ${ro(ts.t, 1)} t\nDimensiuni (L × l × H): ${M.dim}\nTrailer: ${ts.T.name}\nGabarit: ${ts.warn.length ? ts.warn.join('; ') : 'în limitele recomandate'}\nLoc de ridicare: ${m.city}, jud. ${m.jud} (GPS ${m.lat.toFixed(4)}, ${m.lon.toFixed(4)})\nContact firmă: 0700 000 000`;
+  return `Transport utilaj ${m.code} · ${M.name}\nGreutate: ${ro(ts.t, 1)} t\nDimensiuni (L × l × H): ${M.dim}\nTrailer necesar: ${TRAILERS[ts.rec].name}, sarcină utilă ≥ ${ts.need} t\nGabarit: ${ts.gab}\nLoc de ridicare: ${m.city}, jud. ${m.jud} (GPS ${m.lat.toFixed(4)}, ${m.lon.toFixed(4)})\nContact firmă: 0722 480 910`;
 }
 function openCarrier(m, tk) {
   const txt = carrierText(m, tk);
-  openModal(`<span class="eyebrow">Transport asigurat de client</span><h2 id="modal-title">Date pentru transportator</h2><pre class="export">${esc(txt)}</pre><div class="foot"><button class="btn" type="button" id="car-copy">Copiază</button><button class="btn primary" type="button" id="car-wa">Trimite pe WhatsApp</button></div><p class="fine">Numărul de telefon este de exemplu.</p>`);
+  openModal(`<span class="eyebrow">Transport asigurat de client</span><h2 id="modal-title">Date pentru transportator</h2><pre class="export">${esc(txt)}</pre><div class="foot"><button class="btn" type="button" id="car-copy">Copiază</button><button class="btn primary" type="button" id="car-wa">Trimite pe WhatsApp</button></div>`);
   $('#car-copy').onclick = () => { try { navigator.clipboard.writeText(txt).then(() => toast('Datele au fost copiate.'), () => toast('Copierea nu a mers pe acest dispozitiv.')); } catch (err) { toast('Copierea nu a mers pe acest dispozitiv.'); } };
   $('#car-wa').onclick = () => { let w = null; try { w = window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); } catch (err) { w = null; } if (!w) toast('WhatsApp nu s-a putut deschide de aici. Folosește „Copiază”.'); };
 }
@@ -2047,13 +2073,13 @@ function renderHome() {
   $('#rd-val').textContent = `${R} km`;
   $('#rd-badge').className = 'badge-ok' + (hit ? '' : ' warn');
   $('#rd-badge').innerHTML = `<i></i>${hit ? 'Disponibilă acum' : `În afara razei de ${R} km · mărește raza`}`;
-  $('#rd-chips').innerHTML = `<span><b>${inR.length}</b>utilaje în rază</span><span><b>${inR.filter((m) => m.st === 'disp').length}</b>libere</span><span><b>${inR.filter((m) => m.st === 'lucru').length}</b>în lucru</span>`;
+  $('#rd-chips').innerHTML = `<span><b>${inR.length}</b>utilaje în rază</span><span><b>${inR.filter((m) => m.st === 'disp').length}</b>libere</span>${inR.some((m) => m.st === 'lucru') ? `<span><b>${inR.filter((m) => m.st === 'lucru').length}</b>în lucru</span>` : inR.some(isServ) ? `<span><b>${inR.filter(isServ).length}</b>în service</span>` : ''}`;
   const pts = inR.map((m) => {
     const a = Math.atan2((m.lon - CLIENT.lon) * Math.cos(CLIENT.lat * Math.PI / 180), m.lat - CLIENT.lat), rr = 10 + (m.dist / R) * 80, x = (100 + rr * Math.sin(a)).toFixed(1), y = (100 - rr * Math.cos(a)).toFixed(1), near = n && m.id === n.id;
     return (near ? `<circle class="rd-near" cx="${x}" cy="${y}" r="10" fill="none" stroke="#f59e0b" stroke-width="1.6"/>` : '') + `<circle cx="${x}" cy="${y}" r="${near ? 5.5 : 4}" fill="${ST[m.st].color}" stroke="#0f141a" stroke-width="1.5"/>`;
   }).join('');
   $('#rd-vis').innerHTML = `<svg viewBox="0 0 200 200"><defs><radialGradient id="rdbg"><stop offset="0" stop-color="rgba(245,158,11,.24)"/><stop offset="1" stop-color="rgba(245,158,11,0)"/></radialGradient><linearGradient id="rdsw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(245,158,11,0)"/><stop offset="1" stop-color="rgba(245,158,11,.5)"/></linearGradient></defs><circle cx="100" cy="100" r="97" fill="url(#rdbg)"/>${[30, 60, 90].map((r) => `<circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(245,158,11,.5)"/>`).join('')}<path d="M100 6v188M6 100h188" stroke="rgba(245,158,11,.2)"/><g class="rd-sweep"><path d="M100 100 L100 10 A90 90 0 0 0 36.400 36.400 Z" fill="url(#rdsw)"/><path d="M100 100V10" stroke="#f59e0b" stroke-width="1.6"/></g>${pts}<circle cx="100" cy="100" r="5.500" fill="#3b82f6" stroke="#fff" stroke-width="2"/></svg>`;
-  if (n) { const M = MODELS[n.model]; $('#reco-title').textContent = `${n.code} · ${M.name}`; $('#reco-tags').innerHTML = `<span>Lățime: ${M.latime}</span><span>Adâncime: până la ${M.adancime}</span><span>Rezervoare: ${M.comb} motorină · ${M.apa} apă</span><span>La ${fmt(Math.round(n.dist))} km de tine</span><span class="tag-warn">Transport asigurat de client</span>`; }
+  if (n) { const M = MODELS[n.model]; $('#reco-title').textContent = `${n.code} · ${M.name}`; $('#reco-tags').innerHTML = `<span>Lățime: ${M.latime}</span><span>Adâncime: până la ${M.adancime}</span><span>Rezervoare: ${M.comb} motorină · ${M.apa} apă</span><span>La ${fmt(Math.round(n.dist))} km de tine</span><span>Trailer: ${TRAILERS[trailerSpec(n.model).rec].name}, sarcină utilă ≥ ${trailerSpec(n.model).need} t</span><span>Gabarit: ${trailerSpec(n.model).gab}</span><span class="tag-warn">Transport asigurat de client (cu trailer propriu)</span>`; }
   $('#reco-book').disabled = !n;
   $('#s-free').textContent = machines.filter((m) => m.st === 'disp').length; $('#s-work').textContent = machines.filter((m) => m.st === 'lucru').length;
 }
@@ -2107,6 +2133,17 @@ $('#a-edit').onclick = () => {
   $('#e-no').onclick = closeModal;
   $('#e-ok').onclick = () => { const k = $('#e-m').value, M = MODELS[k]; if (!/[\d.,]+\D+[\d.,]+\D+[\d.,]+/.test($('#e-d').value) || !numRo($('#e-g').value)) { toast('Completează greutatea și cele trei dimensiuni.'); return; } M.greutate = $('#e-g').value.trim(); M.dim = $('#e-d').value.trim(); M.zi = Math.max(1, +$('#e-z').value || M.zi); S.log.unshift({ when: 'Azi, ' + hhmm(new Date()), text: `Date tehnice actualizate · ${M.name}`, who: 'administrator' }); closeModal(); toast('Datele au fost salvate (demo).'); renderAdmin(); };
 };
+const A_TABS = ['panou', 'panou', 'panou', 'clienti', 'panou', 'rez', 'flota', 'flota', 'flota', 'rez', 'rap', 'rap', 'clienti', 'clienti'];
+$$('#view-admin .bento > *').forEach((el, i) => { el.dataset.atab = A_TABS.at(i) || 'rap'; });
+function setATab(t) {
+  S.atab = t;
+  $$('#view-admin .bento > *').forEach((el) => { el.hidden = el.dataset.atab !== t; });
+  $$('#nav-a button').forEach((b) => b.classList.toggle('on', b.dataset.atab === t));
+  $('#view-admin').scrollTop = 0;
+  if (t === 'flota') adminSite.show(); else adminSite.hide();
+}
+$('#nav-a').addEventListener('click', (e) => { const b = e.target.closest('[data-atab]'); if (b) setATab(b.dataset.atab); });
+$('#a-quick').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (!b) return; const q = b.dataset.q; if (q === 'add') $('#a-add').click(); else if (q === 'rez') setATab('rez'); else if (q === 'camp') setATab('clienti'); else if (q === 'edit') $('#a-edit').click(); else $('#cl-csv').click(); });
 function adminExtras() {
   renderTimeline(); renderClients();
   const sv = machines.find(isServ), w = machines.find((m) => m.st === 'lucru');
@@ -2187,7 +2224,7 @@ function route() {
   const admin = location.hash === '#panou';
   $('#view-admin').hidden = !admin; $('#view-client').hidden = admin;
   $('#tab-admin').classList.toggle('on', admin); $('#tab-client').classList.toggle('on', !admin); $('#btn-sos').hidden = !admin;
-  if (admin) { clientSite.hide(); adminSite.show(); }
+  if (admin) { clientSite.hide(); setATab(S.atab || 'panou'); }
   else { adminSite.hide(); setTab(S.tab || 'home'); }
 }
 window.addEventListener('hashchange', route);
@@ -2199,7 +2236,8 @@ Promise.all([getJSON('map-data.json'), getJSON('city-data.json').catch(() => [])
   city.forEach((r) => { if (r.k === 'sites') Object.assign(CITY, r.d); else DATA.set(r.k, r.d); });
   if (!window.maplibregl || !window.pako) throw new Error('lib');
   registerProtocol();
-  S.outline = outline; if (location.hash === '#panou') adminSite.show(); else setTab(S.tab || 'home');
+  S.outline = outline; if (location.hash === '#panou') setATab(S.atab || 'panou'); else setTab(S.tab || 'home');
+  if (!map) initMap(outline);
 }).catch(() => { $('#maploading').textContent = 'Harta nu s-a putut încărca. Reîncarcă pagina.'; });
 })();
 </script>
