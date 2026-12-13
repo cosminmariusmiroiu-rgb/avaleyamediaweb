@@ -46,9 +46,8 @@ button{cursor:pointer}
 </style>
 <header class="top">
   <a class="brand" href="#harta" aria-label="Rocka Genco, aplicație demo">
-    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h2.600L11 28H3z" fill="#f59e0b"/><path d="M20 4h-2.600L21 28h8z" fill="#f59e0b"/><path d="M15.200 5h1.600v4h-1.600zM15 12h2v5h-2zM14.700 20h2.600v8h-2.600z" fill="#eef2f6"/></svg>
-    <span class="brand-name">ROCKA GENCO<span><i>Demo</i><em>Avaléya MediaWeb</em></span></span>
-    <span class="demo-tag">demo</span>
+    <span class="logo-plate"><canvas data-src="img/logo.webp" width="720" height="244" role="img" aria-label="Rocka Genco"></canvas></span>
+    <span class="demo-col"><i>Demo</i><em>Avaléya MediaWeb</em></span>
   </a>
   <nav class="roles" aria-label="Alege rolul">
     <a href="#harta" id="tab-client" class="on">Client</a>
@@ -57,7 +56,7 @@ button{cursor:pointer}
   <button class="sos" id="btn-sos" type="button" aria-label="Urgență"><span class="w">Urgență</span><span class="n">SOS</span></button>
 </header>
 <div class="lane" aria-hidden="true"></div>
-<div class="pitch"><b>Versiune demo</b> · date fictive, doar pentru prezentare</div>
+<div class="pitch"><b>Versiune demo</b> · date fictive · Avaléya MediaWeb</div>
 
 <main style="flex:1 1 auto;min-height:0;position:relative">
 
@@ -968,6 +967,15 @@ input[type=range],.sw input{accent-color:var(--accent)}
 .sos .n{display:none}
 @media (max-width:400px){.sos .w{display:none}.sos .n{display:inline}}
 @media (max-width:370px){.brand svg{display:none}}
+
+/* logo firmă */
+.logo-plate{display:block;background:#fff;border-radius:9px;padding:3px 7px;height:42px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.logo-plate canvas{display:block;height:36px;width:106px}
+.demo-col{display:grid;gap:4px;justify-items:start}
+.demo-col i{font:800 10.5px/1 var(--display);font-style:normal;letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:#14110a;border-radius:4px;padding:3px 6px 2.5px}
+.demo-col em{font:700 10px/1 var(--display);font-style:normal;letter-spacing:.07em;text-transform:uppercase;color:#93a0ae;white-space:nowrap}
+@media (max-width:560px){.logo-plate{height:38px;padding:2px 6px}.logo-plate canvas{height:29px;width:86px}.demo-col em{display:none}.demo-col i{font-size:9.5px;padding:3px 5px 2.5px}.brand{gap:6px}}
+@media (max-width:370px){.logo-plate canvas{height:28px;width:82px}.logo-plate{height:32px}}
 </style>
 <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-x" id="modal-x" type="button" aria-label="Închide">×</button><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
