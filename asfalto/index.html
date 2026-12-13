@@ -57,6 +57,7 @@ button{cursor:pointer}
   <button class="sos" id="btn-sos" type="button">Urgență</button>
 </header>
 <div class="lane" aria-hidden="true"></div>
+<div class="pitch">Demo · propunere pentru <b>Rocka Genco</b>, realizată de Avaléya MediaWeb</div>
 
 <main style="flex:1 1 auto;min-height:0;position:relative">
 
@@ -386,7 +387,8 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
         <button class="btn accent big" type="button" id="reco-book">Rezervare rapidă (1-tap) →</button>
         <button class="linkb" type="button" id="reco-map">Vezi utilajul în 3D</button>
       </div>
-      <div class="cats c12 home-x" id="cats"><button type="button" class="cat on" data-cat="freze"><canvas data-src="img/freza.webp" width="300" height="300" aria-hidden="true"></canvas><b>Freze asfalt</b></button><button type="button" class="cat" data-cat="finisoare"><canvas data-src="img/finisor.webp" width="300" height="300" aria-hidden="true"></canvas><b>Finisoare</b></button><button type="button" class="cat" data-cat="cilindri"><canvas data-src="img/cilindru.webp" width="300" height="300" aria-hidden="true"></canvas><b>Cilindri compactori</b></button><button type="button" class="cat" data-cat="excavatoare"><canvas data-src="img/excavator.webp" width="300" height="300" aria-hidden="true"></canvas><b>Excavatoare</b></button><button type="button" class="cat" data-cat="transport"><canvas data-src="img/transport.webp" width="300" height="300" aria-hidden="true"></canvas><b>Calculator lucrare</b></button></div>
+      <div class="cats c12 home-x" id="cats"><button type="button" class="cat on" data-cat="freze"><canvas data-src="img/freza.webp" width="300" height="300" aria-hidden="true"></canvas><b>Freze rutiere</b></button><button type="button" class="cat" data-cat="cilindri"><canvas data-src="img/cilindru.webp" width="300" height="300" aria-hidden="true"></canvas><b>Compactoare</b></button><button type="button" class="cat" data-cat="finisoare"><canvas data-src="img/finisor.webp" width="300" height="300" aria-hidden="true"></canvas><b>Repartizatoare</b></button><button type="button" class="cat" data-cat="transport"><canvas data-src="img/transport.webp" width="300" height="300" aria-hidden="true"></canvas><b>Calculator lucrare</b></button></div>
+      <div class="svc c12 home-x" id="svc"><button type="button" data-ask="Închiriere cu operator"><span class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c.800-3.600 3.600-5.500 7-5.500s6.200 1.900 7 5.500"/></svg></span><b>Închiriere cu operator</b></button><button type="button" data-ask="Service și intervenții mobile"><span class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6.500a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5L15 12l-3-3z"/></svg></span><b>Service și intervenții mobile</b></button><button type="button" data-ask="Piese de schimb"><span class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/></svg></span><b>Piese de schimb</b></button><button type="button" data-ask="Asfaltări și deszăpezire"><span class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 4 20h16L15 4z"/><path d="M12 6v3M12 12v3M12 18v1"/></svg></span><b>Asfaltări și deszăpezire</b></button></div>
       <div class="stats3 c12 home-x" id="stats3">
         <button type="button" data-go="fleet"><span class="s-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V9h8l3 4h5a2 2 0 0 1 2 2v1"/><path d="M11 9V6H7v3"/><circle cx="7" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/><path d="M9 17.500h6"/></svg></span><span><b id="s-free">12</b><small>Freze disponibile</small></span></button>
         <button type="button" data-go="map"><span class="s-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.600 6-11a6 6 0 0 0-12 0c0 5.400 6 11 6 11z"/><circle cx="12" cy="10" r="2.300"/></svg></span><span><b id="s-work">9</b><small>În șantier</small></span></button>
@@ -437,7 +439,7 @@ pre.export{background:var(--soft);border:1px solid var(--line);border-radius:12p
         </div>
       </div>
       <div class="card c12" id="c-fleet">
-        <div class="card-head"><h2>Utilaje</h2><div class="tog" id="fl-tog" role="group" aria-label="Filtru utilaje"><button type="button" data-f="disp" class="on">Disponibile</button><button type="button" data-f="all">Toate</button></div></div>
+        <div class="card-head"><h2>Utilaje</h2><div class="headtools"><div class="tog" id="fl-cat" role="group" aria-label="Categorie"><button type="button" data-c="freze" class="on">Freze</button><button type="button" data-c="cilindri">Compactoare</button><button type="button" data-c="finisoare">Repartizatoare</button></div><div class="tog" id="fl-tog" role="group" aria-label="Filtru utilaje"><button type="button" data-f="disp" class="on">Disponibile</button><button type="button" data-f="all">Toate</button></div></div></div>
         <div class="models" id="fl-models"></div>
         <div class="ugrid" id="fl-grid"></div>
       </div>
@@ -944,6 +946,16 @@ input[type=range],.sw input{accent-color:var(--accent)}
 #view-client .cats{order:2}
 #view-client .stats3{order:3}
 .cote3d{position:absolute;left:10px;top:10px;background:rgba(15,20,26,.82);border:1px solid #2a3441;border-radius:10px;padding:6px 9px;font:600 12.5px/1.2 var(--display);letter-spacing:.04em;color:#eef2f6;pointer-events:none}
+.pitch{text-align:center;font:600 11.5px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:#93a0ae;padding:7px 12px 0}
+.pitch b{color:var(--accent);font-weight:700}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;order:4}
+.svc button{display:flex;align-items:center;gap:10px;text-align:left;background:#182028;border:1px solid #2a3441;border-radius:16px;padding:12px;color:var(--ink);min-width:0}
+.svc button:hover{border-color:var(--accent)}
+.svc .s-ic{flex:0 0 auto;color:var(--accent)}
+.svc b{font:600 14.5px/1.15 var(--display);letter-spacing:.03em}
+#view-client .stats3{order:3}
+.pill-q{flex:0 0 auto;border:1px solid #2a3441;border-radius:999px;padding:5px 9px;font:600 11.5px/1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:#cdd6df}
+@media (max-width:760px){.svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.svc b{font-size:13px}.pitch{font-size:10px;letter-spacing:.06em}}
 </style>
 <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-x" id="modal-x" type="button" aria-label="Închide">×</button><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -970,9 +982,9 @@ const ST = {
   serv: { label: 'În service', color: '#f0566b', letter: 'S' },
 };
 const MODELS = {
-  F50: { name: 'Wirtgen W 50 Ri', short: 'F50 · 0,5 m', scale: .74, latime: '500 mm', adancime: '210 mm', dim: '3,40 × 1,55 × 2,55 m', greutate: '7.800 kg', comb: '110 l', apa: '250 l', ora: 260, zi: 1900, min: '1 zi', garantie: '5.000 lei', consum: 10 },
-  F100: { name: 'Wirtgen W 100 Fi', short: 'F100 · 1,0 m', scale: .87, latime: '1.000 mm', adancime: '330 mm', dim: '5,60 × 2,30 × 3,00 m', greutate: '14.500 kg', comb: '400 l', apa: '1.400 l', ora: 420, zi: 3100, min: '1 zi', garantie: '10.000 lei', consum: 24 },
-  F200: { name: 'Wirtgen W 200 Fi', short: 'F200 · 2,0 m', scale: 1, latime: '2.000 mm', adancime: '330 mm', dim: '7,30 × 2,70 × 3,00 m', greutate: '29.000 kg', comb: '1.100 l', apa: '3.300 l', ora: 690, zi: 5200, min: '2 zile', garantie: '20.000 lei', consum: 52 },
+  F50: { name: 'Wirtgen W 35', short: 'W35 · 0,35 m', scale: .7, latime: '350 mm', adancime: '110 mm', dim: '2,70 × 1,30 × 2,40 m', greutate: '4.500 kg', comb: '110 l', apa: '250 l', ora: 260, zi: 1900, min: '1 zi', garantie: '5.000 lei', consum: 10 },
+  F100: { name: 'Wirtgen W 100 Fi', short: 'W100 Fi · 1,0 m', scale: .87, latime: '1.000 mm', adancime: '330 mm', dim: '5,60 × 2,30 × 3,00 m', greutate: '14.500 kg', comb: '400 l', apa: '1.400 l', ora: 420, zi: 3100, min: '1 zi', garantie: '10.000 lei', consum: 24 },
+  F200: { name: 'Wirtgen W 200i', short: 'W200i · 2,0 m', scale: 1, latime: '2.000 mm', adancime: '330 mm', dim: '7,30 × 2,70 × 3,00 m', greutate: '29.000 kg', comb: '1.100 l', apa: '3.300 l', ora: 690, zi: 5200, min: '2 zile', garantie: '20.000 lei', consum: 52 },
 };
 const RAW = [
   ['F200', 'lucru', 'București', 'București', 44.4460, 26.0520], ['F100', 'disp', 'București', 'București', 44.4050, 26.1650],
@@ -1904,7 +1916,7 @@ function renderCharts() {
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const hay = (m) => norm(`${m.jud} ${m.city} ${m.code} ${m.model}`);
 const padL = () => (isPhone() ? 0 : 380), mapPad = () => ({ top: 0, bottom: 0, left: padL(), right: 0 });
-const CAP = { F50: 500, F100: 1400, F200: 3200 }, MAXD = { F50: 21, F100: 33, F200: 33 }, HQ = [26.1025, 44.4268];
+const CAP = { F50: 300, F100: 1400, F200: 3200 }, MAXD = { F50: 11, F100: 33, F200: 33 }, HQ = [26.1025, 44.4268];
 const hhmm = (d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 const zoneData = () => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring(CLIENT.lon, CLIENT.lat, CLIENT.r, 72)] }, properties: {} });
 const clientData = () => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [CLIENT.lon, CLIENT.lat] }, properties: { name: `Tu · zonă de ${CLIENT.r} km` } });
@@ -2019,9 +2031,19 @@ const whenMap = (fn) => { if (mapReady()) fn(); else mapQueue.push(fn); };
 const tabOf = (el) => ({ 'c-top': 'home', mapzone: 'map', 'c-fleet': 'fleet', 'c-site': 'res', 'c-res': 'res', 'c-calc': 'calc', 'c-set': 'acct' }[el.id]) || (el.classList.contains('now') ? 'res' : el.classList.contains('sim') || el.classList.contains('tile') || el.classList.contains('home-x') ? 'home' : el.classList.contains('trust') ? 'calc' : 'acct');
 $$('#view-client .bento > *').forEach((el) => { el.dataset.tab = tabOf(el); });
 let fleetF = 'disp'; S.tab = 'home';
+const CATALOG = { cilindri: [['Ammann ARX 4-2', 'Compactor'], ['Hamm HD 14', 'Compactor'], ['Hamm HD 90', 'Compactor']], finisoare: [['Vögele S-1600', 'Repartizator · lățime de așternere 3–7,5 m'], ['Vögele S-800-3i', 'Repartizator · lățime de așternere 1–3 m']], freze: [['Wirtgen W 150', 'Freză rutieră · 1,5 m'], ['Wirtgen W 250', 'Freză rutieră de mare capacitate']] };
+let fleetCat = 'freze';
+const askCard = ([n, d]) => `<div class="ucard"><div class="ucard-top"><span><b>${n}</b><small>${d}</small></span><span class="pill-q">La cerere</span></div><small>Închiriere cu operator specializat · transport asigurat de client</small><div class="acts"><button class="mini yes" type="button" data-ask="${n}">Cere ofertă</button></div></div>`;
+function openAsk(topic) {
+  openModal(`<span class="eyebrow">Cerere de ofertă</span><h2 id="modal-title">${esc(topic)}</h2><div class="field"><label for="ask-t">Detalii (lucrare, perioadă, loc)</label><textarea id="ask-t" rows="4" placeholder="Scrie pe scurt ce ai nevoie"></textarea></div><div class="foot"><button class="btn" type="button" id="ask-no">Renunță</button><button class="btn primary" type="button" id="ask-ok">Trimite cererea</button></div>`);
+  $('#ask-no').onclick = closeModal;
+  $('#ask-ok').onclick = () => { S.msgs.unshift({ when: 'Azi, ' + hhmm(new Date()), who: `${ME.pers} · ${ME.firma}`, text: `Cerere de ofertă: ${topic}. ${$('#ask-t').value.trim()}` }); closeModal(); toast('Cererea a ajuns la administrator (simulare).'); renderAdmin(); };
+}
 function renderFleet() {
+  $$('#fl-cat button').forEach((b) => b.classList.toggle('on', b.dataset.c === fleetCat)); $('#fl-tog').hidden = fleetCat !== 'freze';
+  if (fleetCat !== 'freze') { $('#fl-models').innerHTML = ''; $('#fl-grid').innerHTML = CATALOG[fleetCat].map(askCard).join(''); return; }
   $('#fl-models').innerHTML = Object.keys(MODELS).map((k) => { const M = MODELS[k], all = machines.filter((m) => m.model === k), free = all.filter((m) => m.st === 'disp').length; return `<div class="mcard"><b>${M.name}</b><small>Lățime ${M.latime} · adâncime până la ${M.adancime}</small><small>${fmt(M.zi)} lei pe zi · ${fmt(M.ora)} lei pe oră</small><span class="av">${free} disponibile din ${all.length}</span></div>`; }).join('');
-  $('#fl-grid').innerHTML = machines.filter((m) => fleetF === 'all' || m.st === 'disp').sort((a, b) => a.dist - b.dist).map((m) => `<div class="ucard"><div class="ucard-top"><span><b>${m.code}</b><small>${MODELS[m.model].short}</small></span>${chip(m.st)}</div><small>${esc(m.city)}${m.jud !== m.city ? ', jud. ' + esc(m.jud) : ''} · la ${fmt(Math.round(m.dist))} km de tine</small><div class="acts"><button class="mini" type="button" data-see="${m.id}">Detalii 3D</button>${m.st === 'disp' ? `<button class="mini yes" type="button" data-book="${m.id}">Rezervă</button>` : ''}</div></div>`).join('');
+  $('#fl-grid').innerHTML = machines.filter((m) => fleetF === 'all' || m.st === 'disp').sort((a, b) => a.dist - b.dist).map((m) => `<div class="ucard"><div class="ucard-top"><span><b>${m.code}</b><small>${MODELS[m.model].short}</small></span>${chip(m.st)}</div><small>${esc(m.city)}${m.jud !== m.city ? ', jud. ' + esc(m.jud) : ''} · la ${fmt(Math.round(m.dist))} km de tine</small><div class="acts"><button class="mini" type="button" data-see="${m.id}">Detalii 3D</button>${m.st === 'disp' ? `<button class="mini yes" type="button" data-book="${m.id}">Rezervă</button>` : ''}</div></div>`).join('') + CATALOG.freze.map(askCard).join('');
 }
 function setTab(t) {
   S.tab = t;
@@ -2040,7 +2062,9 @@ $('#map-back').onclick = backToAll;
 $('#launch').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'sos') openSos(); else setTab(b.dataset.go); });
 $('#now-body').addEventListener('click', (e) => { const a = e.target.dataset.now; if (a === 'site') setTab('res'); else if (a === 'doc') openContract(mine.find((x) => x.mid === MY_SITE)); });
 $('#fl-tog').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; fleetF = b.dataset.f; $$('#fl-tog button').forEach((x) => x.classList.toggle('on', x === b)); renderFleet(); });
-$('#fl-grid').addEventListener('click', (e) => { const see = e.target.dataset.see, book = e.target.dataset.book; if (see !== undefined) select(+see, true); else if (book !== undefined) openBooking(machines[+book]); });
+$('#fl-grid').addEventListener('click', (e) => { const see = e.target.dataset.see, book = e.target.dataset.book, ask = e.target.dataset.ask; if (see !== undefined) select(+see, true); else if (book !== undefined) openBooking(machines[+book]); else if (ask) openAsk(ask); });
+$('#fl-cat').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { fleetCat = b.dataset.c; renderFleet(); } });
+$('#svc').addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (b) openAsk(b.dataset.ask); });
 
 /* ---------- transport în sarcina clientului: trailer și gabarit ---------- */
 const ro = (n, d = 1) => n.toFixed(d).replace('.', ','), numRo = (t) => parseFloat(String(t).replace(/\./g, '').replace(',', '.'));
@@ -2079,14 +2103,14 @@ function renderHome() {
     return (near ? `<circle class="rd-near" cx="${x}" cy="${y}" r="10" fill="none" stroke="#f59e0b" stroke-width="1.6"/>` : '') + `<circle cx="${x}" cy="${y}" r="${near ? 5.5 : 4}" fill="${ST[m.st].color}" stroke="#0f141a" stroke-width="1.5"/>`;
   }).join('');
   $('#rd-vis').innerHTML = `<svg viewBox="0 0 200 200"><defs><radialGradient id="rdbg"><stop offset="0" stop-color="rgba(245,158,11,.24)"/><stop offset="1" stop-color="rgba(245,158,11,0)"/></radialGradient><linearGradient id="rdsw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(245,158,11,0)"/><stop offset="1" stop-color="rgba(245,158,11,.5)"/></linearGradient></defs><circle cx="100" cy="100" r="97" fill="url(#rdbg)"/>${[30, 60, 90].map((r) => `<circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(245,158,11,.5)"/>`).join('')}<path d="M100 6v188M6 100h188" stroke="rgba(245,158,11,.2)"/><g class="rd-sweep"><path d="M100 100 L100 10 A90 90 0 0 0 36.400 36.400 Z" fill="url(#rdsw)"/><path d="M100 100V10" stroke="#f59e0b" stroke-width="1.6"/></g>${pts}<circle cx="100" cy="100" r="5.500" fill="#3b82f6" stroke="#fff" stroke-width="2"/></svg>`;
-  if (n) { const M = MODELS[n.model]; $('#reco-title').textContent = `${n.code} · ${M.name}`; $('#reco-tags').innerHTML = `<span>Lățime: ${M.latime}</span><span>Adâncime: până la ${M.adancime}</span><span>Rezervoare: ${M.comb} motorină · ${M.apa} apă</span><span>La ${fmt(Math.round(n.dist))} km de tine</span><span>Trailer: ${TRAILERS[trailerSpec(n.model).rec].name}, sarcină utilă ≥ ${trailerSpec(n.model).need} t</span><span>Gabarit: ${trailerSpec(n.model).gab}</span><span class="tag-warn">Transport asigurat de client (cu trailer propriu)</span>`; }
+  if (n) { const M = MODELS[n.model]; $('#reco-title').textContent = `${n.code} · ${M.name}`; $('#reco-tags').innerHTML = `<span>Lățime: ${M.latime}</span><span>Adâncime: până la ${M.adancime}</span><span>Rezervoare: ${M.comb} motorină · ${M.apa} apă</span><span>La ${fmt(Math.round(n.dist))} km de tine</span><span>Trailer: ${TRAILERS[trailerSpec(n.model).rec].name}, sarcină utilă ≥ ${trailerSpec(n.model).need} t</span><span>Gabarit: ${trailerSpec(n.model).gab}</span><span>Cu operator specializat, la cerere</span><span class="tag-warn">Transport asigurat de client (cu trailer propriu)</span>`; }
   $('#reco-book').disabled = !n;
   $('#s-free').textContent = machines.filter((m) => m.st === 'disp').length; $('#s-work').textContent = machines.filter((m) => m.st === 'lucru').length;
 }
 $('#rd-range').oninput = (e) => { S.rad = +e.target.value; renderHome(); };
 $('#reco-book').onclick = () => { const n = nearestFree(); if (n) openBooking(n); };
 $('#reco-map').onclick = () => { const n = nearestFree(); if (n) select(n.id, true); else setTab('map'); };
-$('#cats').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; const k = b.dataset.cat; if (k === 'freze') setTab('fleet'); else if (k === 'transport') setTab('calc'); else toast(`Categoria „${b.textContent.trim()}” se completează cu utilajele firmei.`); });
+$('#cats').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; const k = b.dataset.cat; if (k === 'transport') setTab('calc'); else { fleetCat = k; setTab('fleet'); } });
 $('#stats3').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) setTab(b.dataset.go); });
 $$('canvas[data-src]').forEach(async (cv) => { try { const r = await fetch(cv.dataset.src); if (!r.ok) return; const bm = await createImageBitmap(await r.blob()); cv.width = bm.width; cv.height = bm.height; cv.getContext('2d').drawImage(bm, 0, 0); } catch (err) { /* imagine lipsă */ } });
 
