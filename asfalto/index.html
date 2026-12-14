@@ -1017,6 +1017,17 @@ input[type=range],.sw input{accent-color:var(--accent)}
 .navback b{font-weight:700;color:#7cc0ff}
 .navback:active{transform:scale(.97)}
 .navback:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* glisare înapoi / înainte */
+.view{touch-action:pan-y pinch-zoom}
+.nav-in-l{animation:navInL .3s cubic-bezier(.2,.8,.2,1)}
+.nav-in-r{animation:navInR .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes navInL{from{transform:translateX(-22%);opacity:.2}to{transform:none;opacity:1}}
+@keyframes navInR{from{transform:translateX(22%);opacity:.2}to{transform:none;opacity:1}}
+.swipe-hint{position:fixed;left:10px;top:46%;z-index:70;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 10px;border-radius:999px;background:rgba(10,24,60,.94);border:1px solid #2f4a86;color:#7cc0ff;font:700 13px/1 var(--body);box-shadow:0 10px 24px rgba(0,0,0,.4);pointer-events:none;opacity:0;transform-origin:left center;transition:background .15s,color .15s}
+.swipe-hint.r{left:auto;right:10px;flex-direction:row-reverse;padding:0 10px 0 14px;transform-origin:right center}
+.swipe-hint.r svg{transform:scaleX(-1)}
+.swipe-hint.ok{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
 <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-x" id="modal-x" type="button" aria-label="Închide">×</button><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -2390,7 +2401,7 @@ function route() {
 }
 /* ---------- înapoi la ecranul anterior (buton în aplicație + gestul „înapoi” al telefonului) ---------- */
 const NAV_NAMES = { c: { home: 'Acasă', map: 'Hartă Live', fleet: 'Utilaje', res: 'Contracte', calc: 'Calculator', acct: 'Cont' }, a: { panou: 'Panou', flota: 'Flotă', rez: 'Rezervări', clienti: 'Clienți', rap: 'Rapoarte' } };
-const NAV = { i: 0, trail: [], hist: !!(window.history && history.pushState), restoring: false };
+const NAV = { i: 0, top: 0, trail: [], hist: !!(window.history && history.pushState), restoring: false };
 const roleNow = () => (location.hash === '#panou' ? 'a' : 'c');
 const viewEl = (r) => $(r === 'a' ? '#view-admin' : '#view-client');
 const rawSetTab = setTab, rawSetATab = setATab;
@@ -2399,10 +2410,10 @@ function navRecord(r, t, yWas) {
   const cur = NAV.trail[NAV.i];
   if (cur && cur.r === r && cur.t === t) return;
   const e = { r, t, y: 0, h: location.hash };
-  if (!NAV.trail.length) { NAV.trail[0] = e; NAV.i = 0; if (NAV.hist) try { history.replaceState(navState(0, e), ''); } catch (_) { NAV.hist = false; } navUI(); return; }
+  if (!NAV.trail.length) { NAV.trail[0] = e; NAV.i = 0; NAV.top = 0; if (NAV.hist) try { history.replaceState(navState(0, e), ''); } catch (_) { NAV.hist = false; } navUI(); return; }
   if (cur) cur.y = (cur.r === r && yWas != null) ? yWas : viewEl(cur.r).scrollTop;
   const fresh = NAV.hist && !(history.state && history.state.asf);   // intrare nouă creată de schimbarea rolului
-  NAV.trail.length = NAV.i + 1; NAV.i++; NAV.trail[NAV.i] = e;
+  NAV.trail.length = NAV.i + 1; NAV.i++; NAV.top = NAV.i; NAV.trail[NAV.i] = e;
   if (NAV.hist) try { if (fresh) history.replaceState(navState(NAV.i, e), ''); else history.pushState(navState(NAV.i, e), ''); } catch (_) { NAV.hist = false; }
   navUI();
 }
@@ -2410,10 +2421,12 @@ setTab = function (t) { const y = $('#view-client').scrollTop; rawSetTab(t); if 
 setATab = function (t) { const y = $('#view-admin').scrollTop; rawSetATab(t); if (!NAV.restoring && roleNow() === 'a') navRecord('a', t, y); };
 function navApply(i, st) {
   const cur = NAV.trail[NAV.i]; if (cur) cur.y = viewEl(cur.r).scrollTop;
+  const dir = i < NAV.i ? 'l' : 'r';
   NAV.i = i; const e = NAV.trail[i] || (NAV.trail[i] = { r: st.r, t: st.t, y: 0, h: location.hash });
   NAV.restoring = true;
   try { if (e.r === 'a') { S.atab = e.t; rawSetATab(e.t); } else { S.tab = e.t; rawSetTab(e.t); } } finally { NAV.restoring = false; }
   const y = e.y || 0; requestAnimationFrame(() => { viewEl(e.r).scrollTop = y; setTimeout(() => { viewEl(e.r).scrollTop = y; }, 60); });
+  navAnim(e.r, dir);
   navUI();
 }
 function navBack() {
@@ -2427,7 +2440,7 @@ window.addEventListener('popstate', (ev) => {
   const st = ev.state, cur = NAV.trail[NAV.i];
   if (!$('#modal').hidden) {          // „înapoi” cu o fereastră deschisă: doar o închide
     closeModal();
-    if (cur && NAV.hist) try { history.pushState(navState(NAV.i, cur), '', location.pathname + location.search + (cur.h || '')); } catch (_) {}
+    if (cur && NAV.hist) try { history.pushState(navState(NAV.i, cur), '', location.pathname + location.search + (cur.h || '')); NAV.top = NAV.i; } catch (_) {}
     return;
   }
   if (st && st.asf) navApply(st.i, st);
@@ -2443,7 +2456,73 @@ function navUI() {
   row.innerHTML = '<button class="navback" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Înapoi la <b>Acasă</b></span></button>';
   row.firstChild.addEventListener('click', navBack); v.insertBefore(row, v.firstChild);
 });
-if (history.state && history.state.asf) { const st = history.state; try { const old = JSON.parse(sessionStorage.getItem('asf-nav') || '[]'); old.forEach((e, k) => { if (e && k !== st.i) NAV.trail[k] = { r: e.r, t: e.t, y: 0, h: e.r === 'a' ? '#panou' : '' }; }); } catch (_) {} NAV.i = st.i; NAV.trail[st.i] = { r: st.r, t: st.t, y: 0, h: location.hash }; if (st.r === 'a') S.atab = st.t; else S.tab = st.t; navUI(); }
+/* glisare stânga-dreapta: dreapta = înapoi, stânga = înainte (dacă ai fost înapoi) */
+const navBody = (r) => $(r === 'a' ? '#view-admin .bento' : '#view-client .appc');
+function navAnim(r, dir) {
+  [navBody('c'), navBody('a')].forEach((el) => { el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; el.classList.remove('nav-in-l', 'nav-in-r'); });
+  if (reduced) return;
+  const el = navBody(r); void el.offsetWidth; el.classList.add('nav-in-' + dir);
+  setTimeout(() => el.classList.remove('nav-in-' + dir), 360);
+}
+function navForward() {
+  if (NAV.i >= NAV.top) return;
+  if (NAV.hist) { history.forward(); return; }
+  const e = NAV.trail[NAV.i + 1]; if (e && e.r === roleNow()) navApply(NAV.i + 1, e);
+}
+(function () {
+  const hint = document.createElement('div'); hint.className = 'swipe-hint'; hint.setAttribute('aria-hidden', 'true');
+  hint.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span></span>';
+  document.body.appendChild(hint);
+  const NO = '#mapcard,.maplibregl-map,canvas,input,textarea,select,button.logo3d,.logo-big,[data-noswipe]';
+  const scrollsX = (el, stop) => { for (; el && el !== stop; el = el.parentElement) { if (el.scrollWidth > el.clientWidth + 4 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true; } return false; };
+  let g = null;
+  const nameOf = (e) => (e ? (NAV_NAMES[e.r] || {})[e.t] || '' : '');
+  function reset(anim) {
+    hint.style.opacity = '0'; hint.style.transform = ''; hint.classList.remove('ok', 'r');
+    if (!g) return; const el = g.el;
+    el.style.transition = anim ? 'transform .22s cubic-bezier(.2,.8,.2,1), opacity .22s' : ''; el.style.transform = ''; el.style.opacity = '';
+    if (anim) setTimeout(() => { el.style.transition = ''; }, 240);
+  }
+  ['#view-client', '#view-admin'].forEach((sel) => {
+    const v = $(sel);
+    v.addEventListener('touchstart', (ev) => {
+      g = null;
+      if (ev.touches.length !== 1 || !$('#modal').hidden) return;
+      const t = ev.touches[0], tg = ev.target;
+      if (t.clientX < 22 || t.clientX > innerWidth - 22) return;           // marginea o lasă gestului telefonului
+      if (tg.closest(NO) || scrollsX(tg, v)) return;
+      const r = sel === '#view-admin' ? 'a' : 'c';
+      g = { x: t.clientX, y: t.clientY, t: performance.now(), lock: 0, dx: 0, r, el: navBody(r) };
+    }, { passive: true });
+    v.addEventListener('touchmove', (ev) => {
+      if (!g || g.lock < 0) return;
+      const t = ev.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+      if (!g.lock) { if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return; if (Math.abs(dx) > Math.abs(dy) * 1.3) g.lock = 1; else { g.lock = -1; return; } }
+      g.dx = dx;
+      const can = dx > 0 ? NAV.i > 0 : NAV.i < NAV.top;
+      const k = can ? .55 : .14, off = Math.max(-150, Math.min(150, dx * k));
+      g.el.style.transition = ''; g.el.style.transform = 'translateX(' + off + 'px)'; g.el.style.opacity = String(1 - Math.min(.35, Math.abs(off) / 420));
+      if (!can) { hint.style.opacity = '0'; return; }
+      const p = Math.min(1, Math.abs(dx) / 90);
+      hint.classList.toggle('r', dx < 0); hint.classList.toggle('ok', p >= 1);
+      hint.querySelector('span').textContent = nameOf(NAV.trail[dx > 0 ? NAV.i - 1 : NAV.i + 1]) || (dx > 0 ? 'Înapoi' : 'Înainte');
+      hint.style.opacity = String(Math.min(1, p * 1.4)); hint.style.transform = 'scale(' + (.7 + .3 * p) + ')';
+    }, { passive: true });
+    const end = () => {
+      if (!g || g.lock !== 1) { g = null; return; }
+      const dx = g.dx, v2 = Math.abs(dx) / Math.max(1, performance.now() - g.t);
+      const go = Math.abs(dx) >= 90 || (Math.abs(dx) > 45 && v2 > .55);
+      const back = dx > 0, can = back ? NAV.i > 0 : NAV.i < NAV.top;
+      if (go && can) {
+        const el = g.el; hint.style.opacity = '0';
+        el.style.transition = 'transform .14s ease-in, opacity .14s'; el.style.transform = 'translateX(' + (back ? 42 : -42) + '%)'; el.style.opacity = '0';
+        g = null; setTimeout(() => { if (back) navBack(); else navForward(); setTimeout(() => { if (el.style.opacity === '0') { el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; } }, 400); }, 130);
+      } else { reset(true); g = null; }
+    };
+    v.addEventListener('touchend', end); v.addEventListener('touchcancel', () => { reset(true); g = null; });
+  });
+})();
+if (history.state && history.state.asf) { const st = history.state; NAV.top = st.i; try { const old = JSON.parse(sessionStorage.getItem('asf-nav') || '[]'); old.forEach((e, k) => { if (e && k !== st.i) NAV.trail[k] = { r: e.r, t: e.t, y: 0, h: e.r === 'a' ? '#panou' : '' }; }); } catch (_) {} NAV.i = st.i; NAV.trail[st.i] = { r: st.r, t: st.t, y: 0, h: location.hash }; if (st.r === 'a') S.atab = st.t; else S.tab = st.t; navUI(); }
 window.addEventListener('hashchange', route);
 if (isPhone()) $('#f-q').placeholder = 'Caută județ'; renderBar(); renderList(); renderClient(); renderCharts(); renderAdmin(); chStatus(); route();
 const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
