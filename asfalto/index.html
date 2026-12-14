@@ -46,7 +46,7 @@ button{cursor:pointer}
 </style>
 <header class="top">
   <a class="brand" href="#harta" aria-label="Rocka Genco, aplicație demo">
-    <span class="logo-plate"><canvas data-src="img/logo.webp" width="720" height="244" role="img" aria-label="Rocka Genco"></canvas></span>
+    <button class="logo3d" id="logo3d" type="button" aria-label="Logo Rocka Genco, apasă ca să-l rotești"></button>
     <span class="demo-col"><i>Demo</i><em>Avaléya MediaWeb</em></span>
   </a>
   <nav class="roles" aria-label="Alege rolul">
@@ -976,6 +976,12 @@ input[type=range],.sw input{accent-color:var(--accent)}
 .demo-col em{font:700 10px/1 var(--display);font-style:normal;letter-spacing:.07em;text-transform:uppercase;color:#93a0ae;white-space:nowrap}
 @media (max-width:560px){.logo-plate{height:38px;padding:2px 6px}.logo-plate canvas{height:29px;width:86px}.demo-col em{display:none}.demo-col i{font-size:9.5px;padding:3px 5px 2.5px}.brand{gap:6px}}
 @media (max-width:370px){.logo-plate canvas{height:28px;width:82px}.logo-plate{height:32px}}
+
+.logo3d{width:150px;height:46px;padding:0;border:0;background:none;cursor:pointer;position:relative;flex:none;filter:drop-shadow(0 4px 10px rgba(30,100,255,.35))}
+.logo3d:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.logo-big{width:100%;height:min(46vh,300px);border-radius:14px;background:radial-gradient(120% 90% at 50% 40%,#1b2a44,#0b1018);cursor:grab;filter:drop-shadow(0 8px 24px rgba(30,100,255,.3))}
+@media (max-width:560px){.logo3d{width:118px;height:38px}}
+@media (max-width:370px){.logo3d{width:100px;height:34px}}
 </style>
 <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-x" id="modal-x" type="button" aria-label="Închide">×</button><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -1733,6 +1739,62 @@ $('#btn-sim').onclick = simulate;
 function openModal(html) { $('#modal-body').innerHTML = html; $('#modal').hidden = false; $('#modal-x').focus(); }
 function closeModal() { $('#modal').hidden = true; $('#modal-body').innerHTML = ''; }
 $('#modal-x').onclick = closeModal;
+
+/* logo 3D: aceeași imagine stivuită în straturi, ca o placă cu grosime */
+function makeLogo3D(host, big) {
+  let raf = 0, alive = true, api = { dispose() {} };
+  try {
+    if (!window.THREE) throw new Error('three');
+    const T = THREE, R = new T.WebGLRenderer({ antialias: true, alpha: true });
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setClearColor(0, 0); host.appendChild(R.domElement);
+    R.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:' + (big ? 'none' : 'auto');
+    const scene = new T.Scene(), cam = new T.PerspectiveCamera(big ? 30 : 26, 1, .1, 50); cam.position.set(0, 0, 9);
+    const ar = 800 / 275, W = 3.6, H = W / ar, grp = new T.Group(); scene.add(grp);
+    const layers = [];
+    const size = () => { const w = host.clientWidth || 120, h = host.clientHeight || 40; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = big ? 30 : 26; const tn = 2 * Math.tan(cam.fov * Math.PI / 360); cam.position.z = Math.max((W * 1.1) / (tn * cam.aspect), (H * (big ? 1.5 : 1.12)) / tn); cam.updateProjectionMatrix(); };
+    size(); const ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(host);
+    let rotY = 0, rotX = 0, vY = 0, vX = 0, drag = null, t0 = performance.now(), last = 0;
+    fetch('img/logo-alpha.webp').then((r) => r.blob()).then((bl) => createImageBitmap(bl)).then((bm) => {
+      const cv = document.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; cv.getContext('2d').drawImage(bm, 0, 0);
+      const tex = new T.CanvasTexture(cv); tex.anisotropy = 4;
+      const N = big ? 26 : 12, depth = big ? .42 : .3;
+      for (let i = 0; i < N; i++) {
+        const k = i / (N - 1), front = i === N - 1, back = i === 0;
+        const mat = new T.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: front ? 0.02 : 0.5, depthWrite: true, side: T.DoubleSide });
+        const c = .28 + .5 * k; mat.color.setRGB(front ? 1 : c * .85, front ? 1 : c * .95, front ? 1 : c * 1.15);
+        const m = new T.Mesh(new T.PlaneGeometry(W, H), mat); m.position.z = -depth / 2 + depth * k; grp.add(m); layers.push(m);
+      }
+      host.classList.add('on');
+    }).catch(() => {});
+    const down = (e) => { if (!big) return; drag = { x: e.clientX, y: e.clientY, rY: rotY, rX: rotX, t: performance.now(), px: e.clientX, py: e.clientY }; vY = vX = 0; try { host.setPointerCapture(e.pointerId); } catch (_) {} };
+    const move = (e) => { if (!drag) return; const dt = Math.max(1, performance.now() - drag.t); vY = (e.clientX - drag.px) / dt * .012; vX = (e.clientY - drag.py) / dt * .012; drag.px = e.clientX; drag.py = e.clientY; drag.t = performance.now(); rotY = drag.rY + (e.clientX - drag.x) * .011; rotX = Math.max(-.9, Math.min(.9, drag.rX + (e.clientY - drag.y) * .008)); };
+    const up = () => { drag = null; };
+    host.addEventListener('pointerdown', down); host.addEventListener('pointermove', move); host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+    const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = (now) => {
+      if (!alive) return; raf = requestAnimationFrame(tick);
+      if (document.hidden || now - last < (big ? 14 : 30)) return; last = now;
+      const t = (now - t0) / 1000;
+      if (!drag) { rotY += vY; rotX += vX; vY *= .94; vX *= .94; if (big) rotX *= .985; }
+      const sway = reduceM ? 0 : Math.sin(t * .9) * (big ? .42 : .5);
+      const idle = (Math.abs(vY) < .002) ? 1 : 0;
+      grp.rotation.y = (big ? rotY : 0) + sway * (drag ? 0 : idle) ; grp.rotation.x = (big ? rotX : 0) + (reduceM ? 0 : Math.sin(t * .6) * .08);
+      grp.position.y = reduceM ? 0 : Math.sin(t * 1.3) * .06;
+      R.render(scene, cam);
+    };
+    raf = requestAnimationFrame(tick);
+    api.dispose = () => { alive = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); try { R.dispose(); R.domElement.remove(); } catch (_) {} };
+  } catch (e) { host.classList.add('flat'); host.innerHTML = '<img alt="Rocka Genco" src="img/logo-alpha.webp" style="width:100%;height:100%;object-fit:contain">'; }
+  return api;
+}
+(function () {
+  const h = $('#logo3d'); if (!h) return; makeLogo3D(h, false);
+  h.addEventListener('click', () => {
+    openModal('<h2 id="modal-title" style="margin:0 0 4px">Rocka Genco</h2><p class="muted" style="margin:0 0 8px">Trage logoul ca să-l rotești.</p><div id="logo-big" class="logo-big"></div><p class="muted" style="margin:8px 0 0;font-size:12px">Versiune demo realizată de Avaléya MediaWeb.</p>');
+    const api = makeLogo3D($('#logo-big'), true); const x = $('#modal-x'); const prev = x.onclick;
+    const obs = new MutationObserver(() => { if ($('#modal').hidden) { api.dispose(); obs.disconnect(); } }); obs.observe($('#modal'), { attributes: true, attributeFilter: ['hidden'] });
+  });
+})();
 $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!$('#modal').hidden) closeModal(); else if ($('#mapzone').classList.contains('full')) setFull(false); } });
 
