@@ -1009,6 +1009,14 @@ input[type=range],.sw input{accent-color:var(--accent)}
 @media (max-width:370px){.logo3d{width:140px;height:48px}.top .roles a{padding:7px 7px;font-size:12px}.demo-col i{font-size:8.5px;padding:3px 4px 2px;letter-spacing:.1em}.brand{gap:4px}}
 .brand{position:relative}
 @media (max-width:560px){.brand{gap:5px}.demo-col i{writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 3px 5px;font-size:9px;line-height:1;letter-spacing:.18em}}
+
+/* buton înapoi */
+.navrow{position:sticky;top:0;z-index:40;max-width:1440px;margin:0 auto 10px;pointer-events:none}
+.navrow[hidden]{display:none}
+.navback{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 16px 8px 10px;border-radius:999px;border:1px solid #2f4a86;background:rgba(10,24,60,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#eaf2ff;font:600 14px/1.1 var(--body);box-shadow:0 8px 20px rgba(0,0,0,.35);cursor:pointer}
+.navback b{font-weight:700;color:#7cc0ff}
+.navback:active{transform:scale(.97)}
+.navback:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-x" id="modal-x" type="button" aria-label="Închide">×</button><div id="modal-body"></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -1835,7 +1843,8 @@ function makeLogoHeader(host) {
 }
 (function () {
   const h = $('#logo3d'); if (!h) return; makeLogoHeader(h);
-  h.addEventListener('click', () => {
+  h.addEventListener('click', (ev) => {
+    ev.preventDefault();
     openModal('<h2 id="modal-title" style="margin:0 0 4px">Rocka Genco</h2><p class="muted" style="margin:0 0 8px">Trage logoul cu degetul ca să-l rotești.</p><div id="logo-big" class="logo-big"></div><p class="muted" style="margin:8px 0 0;font-size:12px">Versiune demo realizată de Avaléya MediaWeb.</p>');
     const api = makeLogo3D($('#logo-big'), true); const x = $('#modal-x'); const prev = x.onclick;
     const obs = new MutationObserver(() => { if ($('#modal').hidden) { api.dispose(); obs.disconnect(); } }); obs.observe($('#modal'), { attributes: true, attributeFilter: ['hidden'] });
@@ -2379,6 +2388,62 @@ function route() {
   if (admin) { clientSite.hide(); setATab(S.atab || 'panou'); }
   else { adminSite.hide(); setTab(S.tab || 'home'); }
 }
+/* ---------- înapoi la ecranul anterior (buton în aplicație + gestul „înapoi” al telefonului) ---------- */
+const NAV_NAMES = { c: { home: 'Acasă', map: 'Hartă Live', fleet: 'Utilaje', res: 'Contracte', calc: 'Calculator', acct: 'Cont' }, a: { panou: 'Panou', flota: 'Flotă', rez: 'Rezervări', clienti: 'Clienți', rap: 'Rapoarte' } };
+const NAV = { i: 0, trail: [], hist: !!(window.history && history.pushState), restoring: false };
+const roleNow = () => (location.hash === '#panou' ? 'a' : 'c');
+const viewEl = (r) => $(r === 'a' ? '#view-admin' : '#view-client');
+const rawSetTab = setTab, rawSetATab = setATab;
+function navState(i, e) { return { asf: 1, i, r: e.r, t: e.t }; }
+function navRecord(r, t, yWas) {
+  const cur = NAV.trail[NAV.i];
+  if (cur && cur.r === r && cur.t === t) return;
+  const e = { r, t, y: 0, h: location.hash };
+  if (!NAV.trail.length) { NAV.trail[0] = e; NAV.i = 0; if (NAV.hist) try { history.replaceState(navState(0, e), ''); } catch (_) { NAV.hist = false; } navUI(); return; }
+  if (cur) cur.y = (cur.r === r && yWas != null) ? yWas : viewEl(cur.r).scrollTop;
+  const fresh = NAV.hist && !(history.state && history.state.asf);   // intrare nouă creată de schimbarea rolului
+  NAV.trail.length = NAV.i + 1; NAV.i++; NAV.trail[NAV.i] = e;
+  if (NAV.hist) try { if (fresh) history.replaceState(navState(NAV.i, e), ''); else history.pushState(navState(NAV.i, e), ''); } catch (_) { NAV.hist = false; }
+  navUI();
+}
+setTab = function (t) { const y = $('#view-client').scrollTop; rawSetTab(t); if (!NAV.restoring && roleNow() === 'c') navRecord('c', t, y); };
+setATab = function (t) { const y = $('#view-admin').scrollTop; rawSetATab(t); if (!NAV.restoring && roleNow() === 'a') navRecord('a', t, y); };
+function navApply(i, st) {
+  const cur = NAV.trail[NAV.i]; if (cur) cur.y = viewEl(cur.r).scrollTop;
+  NAV.i = i; const e = NAV.trail[i] || (NAV.trail[i] = { r: st.r, t: st.t, y: 0, h: location.hash });
+  NAV.restoring = true;
+  try { if (e.r === 'a') { S.atab = e.t; rawSetATab(e.t); } else { S.tab = e.t; rawSetTab(e.t); } } finally { NAV.restoring = false; }
+  const y = e.y || 0; requestAnimationFrame(() => { viewEl(e.r).scrollTop = y; setTimeout(() => { viewEl(e.r).scrollTop = y; }, 60); });
+  navUI();
+}
+function navBack() {
+  if (NAV.i <= 0) return;
+  if (NAV.hist) { history.back(); return; }
+  const e = NAV.trail[NAV.i - 1]; if (!e) return;
+  if (e.r !== roleNow()) { if (e.r === 'a') S.atab = e.t; else S.tab = e.t; NAV.i--; location.hash = e.r === 'a' ? '#panou' : '#harta'; navUI(); return; }
+  navApply(NAV.i - 1, e);
+}
+window.addEventListener('popstate', (ev) => {
+  const st = ev.state, cur = NAV.trail[NAV.i];
+  if (!$('#modal').hidden) {          // „înapoi” cu o fereastră deschisă: doar o închide
+    closeModal();
+    if (cur && NAV.hist) try { history.pushState(navState(NAV.i, cur), '', location.pathname + location.search + (cur.h || '')); } catch (_) {}
+    return;
+  }
+  if (st && st.asf) navApply(st.i, st);
+});
+function navUI() {
+  try { sessionStorage.setItem('asf-nav', JSON.stringify(NAV.trail.map((e) => e && { r: e.r, t: e.t }))); } catch (_) {}
+  const prev = NAV.trail[NAV.i - 1], cur = NAV.trail[NAV.i];
+  const name = prev ? ((cur && prev.r !== cur.r) ? (prev.r === 'a' ? 'Admin · ' : 'Client · ') : '') + ((NAV_NAMES[prev.r] || {})[prev.t] || 'ecranul anterior') : 'ecranul anterior';
+  $$('.navrow').forEach((row) => { row.hidden = NAV.i <= 0; row.querySelector('b').textContent = name; });
+}
+['#view-client', '#view-admin'].forEach((sel) => {
+  const v = $(sel), row = document.createElement('div'); row.className = 'navrow'; row.hidden = true;
+  row.innerHTML = '<button class="navback" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Înapoi la <b>Acasă</b></span></button>';
+  row.firstChild.addEventListener('click', navBack); v.insertBefore(row, v.firstChild);
+});
+if (history.state && history.state.asf) { const st = history.state; try { const old = JSON.parse(sessionStorage.getItem('asf-nav') || '[]'); old.forEach((e, k) => { if (e && k !== st.i) NAV.trail[k] = { r: e.r, t: e.t, y: 0, h: e.r === 'a' ? '#panou' : '' }; }); } catch (_) {} NAV.i = st.i; NAV.trail[st.i] = { r: st.r, t: st.t, y: 0, h: location.hash }; if (st.r === 'a') S.atab = st.t; else S.tab = st.t; navUI(); }
 window.addEventListener('hashchange', route);
 if (isPhone()) $('#f-q').placeholder = 'Caută județ'; renderBar(); renderList(); renderClient(); renderCharts(); renderAdmin(); chStatus(); route();
 const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
