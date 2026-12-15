@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aplicația Rocka Genco · prezentare</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08122C">
+<link rel="icon" href="img/avaleya-emblema.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#02060f;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#deck{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;background:#02060f}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#stage>section.on{display:flex;animation:slideIn .45s ease both}
+@keyframes slideIn{from{opacity:0}to{opacity:1}}
+ul.list li{margin:0}
+/* Rocka Genco · prezentare — culorile aplicației (bleumarin + albastru), semnătura Avaléya MediaWeb jos */
+section {
+  counter-increment: page;
+  font-family: 'Barlow', Arial, sans-serif;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+}
+section.dark { background: #08122C; color: #BFD0EE; }
+section.light { background: #F3F6FB; color: #3E4D6B; }
+section.accent { background: #1650C8; color: #EAF2FF; }
+
+h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; margin: 0; }
+h1 { font-size: 128px; font-weight: 700; line-height: 0.98; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.02; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.1; }
+p { margin: 0; font-size: 30px; line-height: 1.35; }
+.dark h1, .dark h2, .dark h3 { color: #F4F7FD; }
+.light h1, .light h2, .light h3 { color: #0B1B3F; }
+.accent h1, .accent h2, .accent h3 { color: #FBFCFE; }
+
+.head { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.dark .eyebrow { color: #5AA9FF; }
+.light .eyebrow { color: #1A62D6; }
+.accent .eyebrow { color: #CFE2FF; }
+.lead { font-size: 30px; }
+.dark .lead { color: #BFD0EE; }
+.light .lead { color: #3E4D6B; }
+.small { font-size: 24px; line-height: 1.35; }
+.dark .small { color: #8EA3C8; }
+.light .small { color: #56668A; }
+.hl { color: #5AA9FF; }
+.light .hl { color: #1A62D6; }
+
+/* semnătura Avaléya MediaWeb, pe fiecare pagină */
+.foot { position: absolute; left: 128px; bottom: 56px; width: 1664px; height: 48px; display: flex; align-items: center; gap: 16px; }
+.foot.short { width: 880px; }
+.foot-logo { width: 66px; height: 48px; object-fit: contain; }
+.foot-name { font-family: 'Unbounded', Arial, sans-serif; font-size: 24px; font-weight: 400; letter-spacing: .06em; white-space: nowrap; }
+.foot-name b { font-weight: 600; }
+.foot-pg { margin-left: auto; font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.dark .foot-name, .accent .foot-name { color: #E5DFE6; }
+.dark .foot-name span, .accent .foot-name span { color: #EF7DE5; }
+.light .foot-name { color: #2B1A3D; }
+.light .foot-name span { color: #A42A90; }
+.dark .foot-pg { color: #8EA3C8; }
+.light .foot-pg { color: #56668A; }
+.accent .foot-pg { color: #CFE2FF; }
+
+/* intrare */
+.rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+.pop { animation: pop .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 140ms); }
+@keyframes pop { from { opacity: 0; transform: translateY(48px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.fade { animation: fadein 1.2s ease both; animation-delay: calc(var(--i, 0) * 160ms); }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+/* intro Avaléya */
+section.intro { background: #0D0717; padding: 0; }
+.intro-video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.intro-name { position: absolute; left: 360px; top: 772px; width: 1200px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.intro-av { font-family: 'Unbounded', Arial, sans-serif; font-size: 72px; font-weight: 600; letter-spacing: .12em; line-height: 1.05; color: #ECE6F0; text-align: center; }
+.intro-mw { font-family: 'Unbounded', Arial, sans-serif; font-size: 28px; font-weight: 500; letter-spacing: .42em; color: #E5DFE6; text-align: center; }
+.intro-mw span { color: #EF7DE5; }
+.intro-pre { font-size: 30px; color: #B7ACC6; text-align: center; margin-top: 12px; }
+
+/* copertă */
+.cover-panel { position: absolute; left: 1088px; top: 0; width: 832px; height: 1080px; background: linear-gradient(160deg, #10255A 0%, #07102A 70%); }
+.cover-col { width: 880px; display: flex; flex-direction: column; gap: 30px; }
+.cover-logo { width: 452px; height: 155px; object-fit: contain; }
+.cover-date { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #1A62D6; }
+
+/* telefon și ecran */
+.phone { border-radius: 52px; border: 10px solid #1B2C57; background: #0B1634; overflow: hidden; box-shadow: 0 40px 90px rgba(2, 8, 24, .5); }
+.light .phone { border-color: #13224A; }
+.phone img { display: block; object-fit: cover; }
+.screen { border-radius: 22px; border: 2px solid #2A4078; background: #08122C; overflow: hidden; box-shadow: 0 40px 90px rgba(2, 8, 24, .45); }
+.screen img { display: block; object-fit: contain; }
+.cap { font-size: 24px; line-height: 1.3; text-align: center; }
+.dark .cap { color: #BFD0EE; }
+.light .cap { color: #3E4D6B; }
+
+/* carduri */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; }
+.card { border-radius: 24px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+.dark .card { background: #0F1E45; border: 1px solid #24386B; }
+.light .card { background: #FBFCFE; border: 1px solid #D9E2F1; }
+.accent .card { background: #1E5FD8; border: 1px solid #5C8FEA; }
+.card-num { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1; }
+.dark .card-num { color: #5AA9FF; }
+.light .card-num { color: #1A62D6; }
+.card-t { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.08; }
+.dark .card-t { color: #F4F7FD; }
+.light .card-t { color: #0B1B3F; }
+.accent .card-t { color: #FBFCFE; }
+.card-d { font-size: 24px; line-height: 1.4; }
+.dark .card-d { color: #BFD0EE; }
+.light .card-d { color: #3E4D6B; }
+.accent .card-d { color: #EAF2FF; }
+.ico { width: 44px; height: 44px; }
+.dark .ico { color: #5AA9FF; }
+.light .ico { color: #1A62D6; }
+
+/* rânduri cu pași */
+.row { display: flex; gap: 20px; align-items: flex-start; }
+.dot { width: 56px; height: 56px; border-radius: 28px; display: flex; align-items: center; justify-content: center; flex: none; font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 30px; font-weight: 700; }
+.dark .dot { background: #1E74F0; color: #F4F7FD; }
+.light .dot { background: #1E74F0; color: #FBFCFE; }
+.row-t { font-size: 30px; line-height: 1.3; font-weight: 600; }
+.dark .row-t { color: #F4F7FD; }
+.light .row-t { color: #0B1B3F; }
+.row-d { font-size: 24px; line-height: 1.4; }
+.dark .row-d { color: #9FB3D8; }
+.light .row-d { color: #4A5A7A; }
+
+/* listă simplă */
+.list { margin: 0; padding-left: 34px; display: flex; flex-direction: column; gap: 14px; font-size: 30px; line-height: 1.35; }
+.dark .list { color: #BFD0EE; }
+.light .list { color: #3E4D6B; }
+
+/* etape */
+.bar { border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; }
+.bar-w { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.bar-t { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.05; }
+
+/* cifra mare */
+.big { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 128px; font-weight: 700; line-height: 1; color: #FBFCFE; }
+
+/* comenzi */
+.ui{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(8,18,44,.82);border:1px solid rgba(90,169,255,.35);color:#EAF2FF;font:600 14px/1 'Barlow',Arial,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .4s;z-index:10}
+.ui.hide{opacity:0;pointer-events:none}
+.ui button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#EAF2FF}
+.ui button:hover,.ui button:focus-visible{background:rgba(90,169,255,.22)}
+.ui svg{width:20px;height:20px}
+.ui .cnt{min-width:56px;text-align:center;letter-spacing:.04em}
+.prog{position:fixed;left:0;bottom:0;height:3px;background:#1E74F0;transition:width .35s;z-index:10}
+.rot{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:rgba(8,18,44,.9);color:#EAF2FF;font:500 14px/1.2 'Barlow',Arial,sans-serif;display:none;z-index:10;transition:opacity .6s}
+@media (orientation:portrait) and (max-width:820px){.rot{display:block}}
+.rot.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="deck"><div id="stage">
+<section id="intro" class="intro" lang="ro">
+<video class="intro-video" src="img/avaleya-logo-3d.mp4" poster="img/avaleya-still.jpg" muted loop playsinline autoplay preload="auto" aria-label="Logoul Avaléya MediaWeb în 3D, care se rotește"></video>
+<div class="intro-name">
+<p class="intro-av rise" style="--i:4">AVALÉYA</p>
+<p class="intro-mw rise" style="--i:6">MEDIA<span>WEB</span></p>
+<p class="intro-pre rise" style="--i:9">prezintă aplicația Rocka Genco</p>
+</div>
+</section>
+<section id="cover" class="light" lang="ro">
+<div class="cover-panel"></div>
+<div class="cover-col">
+<img class="cover-logo rise" style="--i:0" src="img/rocka-logo.png" alt="Logo Rocka Genco">
+<p class="eyebrow rise" style="--i:1">Propunere · întâlnire de lansare</p>
+<h1 class="rise" style="--i:2">Aplicația<br>Rocka Genco</h1>
+<p class="lead rise" style="--i:3">Închiriere de freze, compactoare și repartizatoare, direct din telefon: hartă live, rezervări, contracte și GPS.</p>
+<p class="cover-date rise" style="--i:4">15 decembrie 2026</p>
+</div>
+<div class="phone pop" style="--i:3;position:absolute;left:1180px;top:150px"><img src="img/ph-home.webp" alt="Ecranul Acasă al aplicației: radar, utilajul recomandat și butonul de rezervare rapidă" style="width:300px;height:649px"></div>
+<div class="phone pop" style="--i:5;position:absolute;left:1440px;top:250px"><img src="img/ph-map.webp" alt="Harta 3D a României cu utilajele, pe telefon" style="width:300px;height:649px"></div>
+<div class="foot short"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p></div>
+</section>
+<section id="agenda" class="dark" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Agenda de azi</p>
+<h2 class="rise" style="--i:1">Ce discutăm la întâlnire</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:2"><p class="card-num">01</p><p class="card-t">Ce rezolvă aplicația</p><p class="card-d">Problemele de zi cu zi ale închirierii, pe scurt.</p></div>
+<div class="card rise" style="--i:3"><p class="card-num">02</p><p class="card-t">Demo: aplicația clientului</p><p class="card-d">Harta 3D, anunțul de zonă, transportul și rezervarea.</p></div>
+<div class="card rise" style="--i:4"><p class="card-num">03</p><p class="card-t">Demo: panoul firmei</p><p class="card-d">Calendarul flotei, alertele, clienții pe județe.</p></div>
+<div class="card rise" style="--i:5"><p class="card-num">04</p><p class="card-t">GPS și monitorizare</p><p class="card-d">Ce date vin de pe fiecare utilaj și cum le folosim.</p></div>
+<div class="card rise" style="--i:6"><p class="card-num">05</p><p class="card-t">Etape și investiție</p><p class="card-d">Cele 11 module, termenele și tranșele de plată.</p></div>
+<div class="card rise" style="--i:7"><p class="card-num">06</p><p class="card-t">Pașii următori</p><p class="card-d">Ce avem nevoie de la voi și ce semnăm azi.</p></div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 3</p></div>
+</section>
+<section id="rezolva" class="light" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Ce rezolvă aplicația</p>
+<h2 class="rise" style="--i:1">Mai puține telefoane, mai multe zile de lucru</h2>
+</div>
+<div class="grid2">
+<div class="card rise" style="--i:2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><p class="card-t">Clientul găsește singur utilajul liber</p><p class="card-d">Vede pe hartă ce e disponibil lângă lucrarea lui și rezervă din telefon, fără să sune la dispecerat.</p></div>
+<div class="card rise" style="--i:3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><p class="card-t">Anunț automat când o freză ajunge în zonă</p><p class="card-d">Clienții din raza aleasă primesc mesaj pe WhatsApp și email, iar utilajul nu mai pleacă gol.</p></div>
+<div class="card rise" style="--i:4"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><p class="card-t">Rezervare și contract fără hârtii</p><p class="card-d">Zilele ocupate sunt blocate, iar contractul se generează din rezervare și se acceptă online.</p></div>
+<div class="card rise" style="--i:5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><p class="card-t">Flota sub control, cu GPS</p><p class="card-d">Poziție, ore de lucru, consum, erori și alerte la revizii, pentru fiecare utilaj.</p></div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 4</p></div>
+</section>
+<section id="harta" class="dark" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Demo · clientul</p>
+<h2 class="rise" style="--i:1">Harta 3D live a României</h2>
+</div>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<div class="screen pop" style="--i:2"><img src="img/dk-map.webp" alt="Harta 3D a României în aplicație, cu utilajele colorate după stare și lista lor în stânga" style="width:1104px;height:621px"></div>
+<div style="display:flex;flex-direction:column;gap:28px;width:500px">
+<div class="row rise" style="--i:3"><div class="dot">1</div><div><p class="row-t">Toate utilajele pe hartă</p><p class="row-d">Poziția vine în timp real de la trackerul GPS.</p></div></div>
+<div class="row rise" style="--i:4"><div class="dot">2</div><div><p class="row-t">Culoare după stare</p><p class="row-d">Disponibil, rezervat, în lucru sau în service, scris și în text.</p></div></div>
+<div class="row rise" style="--i:5"><div class="dot">3</div><div><p class="row-t">Filtre și căutare pe județ</p><p class="row-d">Clientul vede doar ce îl interesează, lângă lucrarea lui.</p></div></div>
+</div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 5</p></div>
+</section>
+<section id="client" class="light" lang="ro">
+<div style="display:flex;gap:64px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:32px;width:600px">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Demo · clientul</p>
+<h2 class="rise" style="--i:1">Aplicația clientului, pe telefon</h2>
+</div>
+<p class="lead rise" style="--i:2">De la „unde găsesc o freză liberă?” la rezervare, în câteva atingeri.</p>
+<div class="row rise" style="--i:3"><div class="dot">1</div><div><p class="row-t">Radar pe raza aleasă</p><p class="row-d">Cea mai apropiată freză liberă și câte utilaje sunt în zonă.</p></div></div>
+<div class="row rise" style="--i:4"><div class="dot">2</div><div><p class="row-t">Utilajul în 3D</p><p class="row-d">Fișa tehnică, dimensiunile și tariful, cu modelul rotit din deget.</p></div></div>
+<div class="row rise" style="--i:5"><div class="dot">3</div><div><p class="row-t">Rezervare rapidă</p><p class="row-d">Calendar cu zilele ocupate blocate și totul calculat pe loc.</p></div></div>
+</div>
+<div style="display:flex;gap:28px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:14px;align-items:center"><div class="phone pop" style="--i:2"><img src="img/ph-home.webp" alt="Ecranul Acasă: radarul cu cea mai apropiată freză liberă și utilajul recomandat" style="width:290px;height:627px"></div><p class="cap">Acasă</p></div>
+<div style="display:flex;flex-direction:column;gap:14px;align-items:center"><div class="phone pop" style="--i:4"><img src="img/ph-machine.webp" alt="Fișa utilajului Wirtgen W 100 Fi cu modelul 3D și datele tehnice" style="width:290px;height:627px"></div><p class="cap">Utilajul în 3D</p></div>
+<div style="display:flex;flex-direction:column;gap:14px;align-items:center"><div class="phone pop" style="--i:6"><img src="img/ph-book1.webp" alt="Primul pas al rezervării: calendarul cu zilele ocupate hașurate și totalul în lei" style="width:290px;height:627px"></div><p class="cap">Rezervare</p></div>
+</div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 6</p></div>
+</section>
+<section id="zona" class="dark" lang="ro">
+<div style="display:flex;gap:96px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:34px;width:1000px">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Demo · anunțul de zonă</p>
+<h2 class="rise" style="--i:1">„Freza e în zona ta”: anunț automat</h2>
+</div>
+<div class="row rise" style="--i:2"><div class="dot">1</div><div><p class="row-t">O freză intră în raza clientului</p><p class="row-d">De exemplu, pleacă din Focșani spre Galați și intră în raza de 30 km a unui client.</p></div></div>
+<div class="row rise" style="--i:3"><div class="dot">2</div><div><p class="row-t">Clientul primește mesaj pe WhatsApp și email</p><p class="row-d">Cu utilajul, distanța și butonul de rezervare.</p></div></div>
+<div class="row rise" style="--i:4"><div class="dot">3</div><div><p class="row-t">Fără spam</p><p class="row-d">Raza se reglează, un client primește cel mult un anunț la 24 de ore și se poate dezabona oricând.</p></div></div>
+<div class="row rise" style="--i:5"><div class="dot">4</div><div><p class="row-t">Anunțuri trimise de voi</p><p class="row-d">Din panou trimiteți și manual un mesaj către toți clienții dintr-o zonă.</p></div></div>
+</div>
+<div class="phone pop" style="--i:3"><img src="img/ph-notif.webp" alt="Notificare WhatsApp de la Rocka Genco: o freză disponibilă se află în zona ta, la 28 km de Galați" style="width:300px;height:649px"></div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 7</p></div>
+</section>
+<section id="transport" class="light" lang="ro">
+<div style="display:flex;gap:64px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:30px;width:900px">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Demo · transportul</p>
+<h2 class="rise" style="--i:1">Transportul: cu trailerul clientului</h2>
+</div>
+<p class="lead rise" style="--i:2">Firma nu asigură și nu calculează transportul. Aplicația spune clar asta și ajută clientul să vină cu trailerul potrivit.</p>
+<div class="row rise" style="--i:3"><div class="dot">1</div><div><p class="row-t">Mod lucru și mod transport, în 3D</p><p class="row-d">Utilajul pliat pe trailer, cu cotele de gabarit.</p></div></div>
+<div class="row rise" style="--i:4"><div class="dot">2</div><div><p class="row-t">Greutate, dimensiuni, trailer recomandat</p><p class="row-d">Și o verificare dacă trailerul clientului se încadrează.</p></div></div>
+<div class="row rise" style="--i:5"><div class="dot">3</div><div><p class="row-t">Datele merg direct la transportator</p><p class="row-d">Un buton le copiază sau le trimite pe WhatsApp.</p></div></div>
+</div>
+<div style="display:flex;gap:28px;align-items:flex-start">
+<div class="phone pop" style="--i:3"><img src="img/ph-transport.webp" alt="Utilajul în modul transport, pe trailer, cu cotele și eticheta Transport asigurat de client" style="width:290px;height:627px"></div>
+<div class="phone pop" style="--i:5"><img src="img/ph-book3.webp" alt="Pasul de rezervare Transport în sarcina ta, cu specificațiile necesare pentru trailer" style="width:290px;height:627px"></div>
+</div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 8</p></div>
+</section>
+<section id="rezervare" class="dark" lang="ro">
+<div style="display:flex;gap:64px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:32px;width:1270px">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Demo · rezervarea</p>
+<h2 class="rise" style="--i:1">Rezervare în 3 pași, contract online</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:2"><p class="card-num">01</p><p class="card-t">Perioada</p><p class="card-d">Zilele ocupate sunt blocate, iar prețul total apare pe loc.</p></div>
+<div class="card rise" style="--i:3"><p class="card-num">02</p><p class="card-t">Lucrarea</p><p class="card-d">Locație, material, adâncime și suprafață, cu o estimare de volum, tone și zile de lucru.</p></div>
+<div class="card rise" style="--i:4"><p class="card-num">03</p><p class="card-t">Transport și firmă</p><p class="card-d">Clientul confirmă că vine cu trailerul lui și completează datele firmei.</p></div>
+</div>
+<div class="card rise" style="--i:5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><p class="card-t">Contractul se face singur</p><p class="card-d">PDF generat din rezervare după șablonul vostru, cu fișa tehnică anexă. Clientul îl acceptă electronic și pleacă pe email la ambele părți.</p></div>
+</div>
+<div class="phone pop" style="--i:3"><img src="img/ph-book2b.webp" alt="Pasul Detaliile lucrării, cu estimarea orientativă a volumului și a zilelor de lucru" style="width:290px;height:627px"></div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 9</p></div>
+</section>
+<section id="admin" class="light" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Demo · panoul firmei</p>
+<h2 class="rise" style="--i:1">Panoul de administrare, totul într-un loc</h2>
+</div>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:28px;width:500px">
+<div class="row rise" style="--i:2"><div class="dot">1</div><div><p class="row-t">Calendarul flotei</p><p class="row-d">Pe 2 sau 4 săptămâni, cu fiecare utilaj și lucrare.</p></div></div>
+<div class="row rise" style="--i:3"><div class="dot">2</div><div><p class="row-t">Alerte la timp</p><p class="row-d">Revizii, ITP și contracte care expiră.</p></div></div>
+<div class="row rise" style="--i:4"><div class="dot">3</div><div><p class="row-t">Rezervări dintr-o atingere</p><p class="row-d">Aprobați sau respingeți, iar clientul află imediat.</p></div></div>
+<div class="row rise" style="--i:5"><div class="dot">4</div><div><p class="row-t">Lucrări și utilaje noi</p><p class="row-d">Le adăugați sau le modificați direct din panou.</p></div></div>
+</div>
+<div class="screen pop" style="--i:3"><img src="img/dk-admin.webp" alt="Panoul de administrare: freze în lucru, acțiuni rapide și calendarul flotei" style="width:1104px;height:621px"></div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 10</p></div>
+</section>
+<section id="clienti" class="dark" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Demo · clienții</p>
+<h2 class="rise" style="--i:1">Clienții pe zone și campanii în câteva secunde</h2>
+</div>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<div class="screen pop" style="--i:2"><img src="img/dk-clienti.webp" alt="Panoul Clienți și campanii zonale, cu clienții grupați pe județe și anunțurile trimise" style="width:1104px;height:621px"></div>
+<div style="display:flex;flex-direction:column;gap:28px;width:500px">
+<div class="row rise" style="--i:3"><div class="dot">1</div><div><p class="row-t">Grupați automat pe județe</p><p class="row-d">Fiecare client are fișa lui, cu istoricul rezervărilor.</p></div></div>
+<div class="row rise" style="--i:4"><div class="dot">2</div><div><p class="row-t">Campanie pe o zonă</p><p class="row-d">Alegeți județul și trimiteți un mesaj tuturor.</p></div></div>
+<div class="row rise" style="--i:5"><div class="dot">3</div><div><p class="row-t">Conform GDPR</p><p class="row-d">Export CSV, export și ștergere a datelor la cerere.</p></div></div>
+</div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 11</p></div>
+</section>
+<section id="gps" class="light" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">GPS și monitorizare tehnică</p>
+<h2 class="rise" style="--i:1">Fiecare utilaj vă spune unde e și cum lucrează</h2>
+</div>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:24px;width:960px">
+<div class="grid3" style="gap:20px">
+<div class="card rise" style="--i:2;padding:28px 30px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><p class="row-t">Locație în timp real</p></div>
+<div class="card rise" style="--i:3;padding:28px 30px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><p class="row-t">Ore de funcționare</p></div>
+<div class="card rise" style="--i:4;padding:28px 30px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><p class="row-t">Timp la relanti</p></div>
+<div class="card rise" style="--i:5;padding:28px 30px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><p class="row-t">Consum și combustibil</p></div>
+<div class="card rise" style="--i:6;padding:28px 30px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><p class="row-t">Nivel de ulei</p></div>
+<div class="card rise" style="--i:7;padding:28px 30px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><p class="row-t">Coduri de eroare</p></div>
+</div>
+<p class="small rise" style="--i:8">Datele tehnice vin în măsura în care utilajul le transmite: depinde de model și de tracker.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;width:648px">
+<div class="card rise" style="--i:5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><p class="card-t">Ne ocupăm noi de trackere</p><p class="card-d">Găsim și recomandăm firma care le furnizează și le montează, apoi legăm aplicația de ele.</p></div>
+<div class="card rise" style="--i:6"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><p class="card-t">Alerte pe fiecare utilaj</p><p class="card-d">Pagină tehnică pentru fiecare freză, cu alerte la erori și la revizii.</p></div>
+<p class="small rise" style="--i:7">Trackerele, montajul și cartelele SIM se plătesc direct furnizorului.</p>
+</div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 12</p></div>
+</section>
+<section id="module" class="dark" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Ce construim</p>
+<h2 class="rise" style="--i:1">11 module, o singură aplicație</h2>
+</div>
+<div class="grid4">
+<div class="card rise" style="--i:2;padding:24px 28px;gap:8px"><p class="card-num">01</p><p class="row-t">Fundație: conturi, roluri, Android și iOS</p></div>
+<div class="card rise" style="--i:2;padding:24px 28px;gap:8px"><p class="card-num">02</p><p class="row-t">Hartă 3D live</p></div>
+<div class="card rise" style="--i:3;padding:24px 28px;gap:8px"><p class="card-num">03</p><p class="row-t">Fișa tehnică a utilajului</p></div>
+<div class="card rise" style="--i:3;padding:24px 28px;gap:8px"><p class="card-num">04</p><p class="row-t">Rezervare în pași</p></div>
+<div class="card rise" style="--i:4;padding:24px 28px;gap:8px"><p class="card-num">05</p><p class="row-t">Contracte PDF, acceptate online</p></div>
+<div class="card rise" style="--i:4;padding:24px 28px;gap:8px"><p class="card-num">06</p><p class="row-t">Bază de clienți pe zone</p></div>
+<div class="card rise" style="--i:5;padding:24px 28px;gap:8px"><p class="card-num">07</p><p class="row-t">Anunțuri „Freza e în zona ta”</p></div>
+<div class="card rise" style="--i:5;padding:24px 28px;gap:8px"><p class="card-num">08</p><p class="row-t">Trackere GPS și monitorizare tehnică</p></div>
+<div class="card rise" style="--i:6;padding:24px 28px;gap:8px"><p class="card-num">09</p><p class="row-t">Panou de administrare și statistici</p></div>
+<div class="card rise" style="--i:6;padding:24px 28px;gap:8px"><p class="card-num">10</p><p class="row-t">Pagini „Garanțiile noastre” și Contact</p></div>
+<div class="card rise" style="--i:7;padding:24px 28px;gap:8px"><p class="card-num">11</p><p class="row-t">Testare, punere online și instruire</p></div>
+<div class="card rise" style="--i:7;padding:24px 28px;gap:8px;background:#1650C8;border-color:#1650C8"><svg class="ico" style="color:#EAF2FF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><p class="row-t">Totul în română, gândit întâi pentru telefon</p></div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 13</p></div>
+</section>
+<section id="etape" class="light" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Etape și termene</p>
+<h2 class="rise" style="--i:1">Aproximativ 12 săptămâni, în 4 etape</h2>
+</div>
+<div style="display:grid;grid-template-columns:3fr 4fr 3fr 2fr;gap:16px">
+<div class="bar rise" style="--i:2;background:#0E2A66"><p class="bar-w" style="color:#BFD7FF">Săpt. 1–3</p><p class="bar-t" style="color:#FBFCFE">Fundație și hartă</p></div>
+<div class="bar rise" style="--i:3;background:#1650C8"><p class="bar-w" style="color:#D6E6FF">Săpt. 4–7</p><p class="bar-t" style="color:#FBFCFE">Rezervări și clienți</p></div>
+<div class="bar rise" style="--i:4;background:#1A62D6"><p class="bar-w" style="color:#E4EEFF">Săpt. 8–10</p><p class="bar-t" style="color:#FBFCFE">Trackere și panou</p></div>
+<div class="bar rise" style="--i:5;background:#5AA9FF"><p class="bar-w" style="color:#0B1B3F">Săpt. 11–12</p><p class="bar-t" style="color:#0B1B3F">Testare și lansare</p></div>
+<div class="card rise" style="--i:6;padding:24px"><p class="card-d">Conturi, design, harta live cu poziții simulate, fișa tehnică a utilajului.</p></div>
+<div class="card rise" style="--i:7;padding:24px"><p class="card-d">Rezervare în pași, contracte PDF, baza de clienți pe zone, anunțuri pe WhatsApp și email.</p></div>
+<div class="card rise" style="--i:8;padding:24px"><p class="card-d">Legarea la trackere, monitorizarea tehnică, panoul de administrare, statisticile.</p></div>
+<div class="card rise" style="--i:9;padding:24px"><p class="card-d">Testare cu voi, corecturi, publicare, instruire.</p></div>
+</div>
+<div class="row rise" style="--i:10;align-items:center"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><p class="lead">Termenele curg de la avans și de la primirea materialelor. Etapa 3 începe după ce trackerele sunt montate și furnizorul dă acces la date.</p></div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 14</p></div>
+</section>
+<section id="investitie" class="accent" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Investiția</p>
+<h2 class="rise" style="--i:1">Un preț fix pentru toată aplicația</h2>
+</div>
+<div style="display:flex;gap:72px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:20px;width:700px">
+<p class="big pop" style="--i:2">10.500 €</p>
+<p class="lead rise" style="--i:3;color:#EAF2FF">Preț de listă 15.000 €, minus reducerea Florin Roșca de 30% (−4.500 €).</p>
+<p class="small rise" style="--i:4;color:#CFE2FF">Preț final: nu sunt plătitor de TVA. Oferta e valabilă până la 10 ianuarie 2027.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;width:892px">
+<div class="card rise" style="--i:4;flex-direction:row;align-items:center;gap:28px"><p class="card-num" style="color:#FBFCFE;width:110px">40%</p><div style="display:flex;flex-direction:column;gap:4px"><p class="card-t">4.200 € la semnare</p><p class="card-d">Avansul, cu care pornim etapa 1.</p></div></div>
+<div class="card rise" style="--i:5;flex-direction:row;align-items:center;gap:28px"><p class="card-num" style="color:#FBFCFE;width:110px">30%</p><div style="display:flex;flex-direction:column;gap:4px"><p class="card-t">3.150 € la versiunea de test</p><p class="card-d">După etapa 2, când o încercați pe telefoane.</p></div></div>
+<div class="card rise" style="--i:6;flex-direction:row;align-items:center;gap:28px"><p class="card-num" style="color:#FBFCFE;width:110px">30%</p><div style="display:flex;flex-direction:column;gap:4px"><p class="card-t">3.150 € la livrare</p><p class="card-d">După etapa 4: aplicația publicată și instruirea făcută.</p></div></div>
+</div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 15</p></div>
+</section>
+<section id="inclus" class="dark" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Clar de la început</p>
+<h2 class="rise" style="--i:1">Ce nu e inclus și condițiile</h2>
+</div>
+<div class="grid2">
+<div class="card rise" style="--i:2;gap:18px"><p class="card-t">Se plătește separat, direct furnizorilor</p>
+<ul class="list">
+<li>Trackerele GPS, montajul și cartelele SIM.</li>
+<li>Serviciile pe conturile firmei: mesaje WhatsApp (Meta le taxează la bucată), hartă, bază de date, găzduire, email, domeniu.</li>
+<li>Funcțiile noi, în afara celor 11 module, primesc ofertă separată.</li>
+</ul></div>
+<div class="card rise" style="--i:3;gap:18px"><p class="card-t">Condiții</p>
+<ul class="list">
+<li>Termenele curg de la avans și de la primirea materialelor.</li>
+<li>Textul contractului de închiriere îl dați voi; noi îl facem șablon.</li>
+<li>După plata integrală, codul sursă și datele sunt ale voastre.</li>
+<li>Defectele din primele 60 de zile se repară gratuit.</li>
+</ul></div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 16</p></div>
+</section>
+<section id="nevoie" class="light" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Ce avem nevoie de la voi</p>
+<h2 class="rise" style="--i:1">Materialele cu care pornim</h2>
+</div>
+<div class="grid2" style="gap:20px 24px">
+<div class="card row rise" style="--i:2;align-items:center;flex-direction:row;padding:30px 32px;gap:20px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg><p class="lead">Logoul în format vector (SVG, AI sau EPS)</p></div>
+<div class="card row rise" style="--i:2;align-items:center;flex-direction:row;padding:30px 32px;gap:20px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg><p class="lead">Datele firmei: CUI, adresă, telefon de dispecerat, email</p></div>
+<div class="card row rise" style="--i:3;align-items:center;flex-direction:row;padding:30px 32px;gap:20px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg><p class="lead">Lista utilajelor: model, greutate, dimensiuni, tarif pe zi</p></div>
+<div class="card row rise" style="--i:3;align-items:center;flex-direction:row;padding:30px 32px;gap:20px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg><p class="lead">Fotografii reale cu utilajele</p></div>
+<div class="card row rise" style="--i:4;align-items:center;flex-direction:row;padding:30px 32px;gap:20px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg><p class="lead">Textul contractului de închiriere</p></div>
+<div class="card row rise" style="--i:4;align-items:center;flex-direction:row;padding:30px 32px;gap:20px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg><p class="lead">Domeniul aplicației și cine îl administrează</p></div>
+<div class="card row rise" style="--i:5;align-items:center;flex-direction:row;padding:30px 32px;gap:20px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg><p class="lead">Administratorul aplicației și emailul lui</p></div>
+<div class="card row rise" style="--i:5;align-items:center;flex-direction:row;padding:30px 32px;gap:20px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></svg><p class="lead">Trackere: aveți furnizor sau îl alegem noi?</p></div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 17</p></div>
+</section>
+<section id="pasi" class="dark" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Pașii următori</p>
+<h2 class="rise" style="--i:1">De la semnătură la aplicația în magazine</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:20px">
+<div class="card rise" style="--i:2;padding:32px 28px"><div class="dot">1</div><p class="card-t">Azi</p><p class="card-d">Semnăm contractul și stabilim ultimele detalii.</p></div>
+<div class="card rise" style="--i:3;padding:28px"><div class="dot">2</div><p class="card-t">Avansul</p><p class="card-d">4.200 € (40%), cu care pornim lucrul.</p></div>
+<div class="card rise" style="--i:4;padding:28px"><div class="dot">3</div><p class="card-t">Materialele</p><p class="card-d">Logo, date, lista utilajelor și contractul de închiriere.</p></div>
+<div class="card rise" style="--i:5;padding:28px"><div class="dot">4</div><p class="card-t">Construim</p><p class="card-d">Etapele 1–2 și alegem împreună furnizorul de trackere.</p></div>
+<div class="card rise" style="--i:6;padding:28px"><div class="dot">5</div><p class="card-t">Test și lansare</p><p class="card-d">Versiunea de test pe telefoanele voastre, apoi App Store și Google Play.</p></div>
+</div>
+<div class="card rise" style="--i:7;flex-direction:row;align-items:center;gap:28px;padding:36px 40px;background:#1650C8;border-color:#1650C8"><svg class="ico" style="color:#EAF2FF;width:56px;height:56px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div style="display:flex;flex-direction:column;gap:6px"><p class="card-t">Lansarea: aproximativ 12 săptămâni</p><p class="lead" style="color:#EAF2FF">de la avans și primirea materialelor, cu instruire pentru administrator.</p></div></div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 18</p></div>
+</section>
+<section id="optional" class="light" lang="ro">
+<div class="head">
+<p class="eyebrow rise" style="--i:0">Opțional, dacă doriți</p>
+<h2 class="rise" style="--i:1">După lansare: mentenanță și promovare</h2>
+</div>
+<div class="grid2" style="flex:1">
+<div class="card rise" style="--i:2;gap:18px;padding:44px 48px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><p class="card-t">Mentenanță</p><p class="lead">Actualizări, monitorizare și suport, ca aplicația să meargă fără griji.</p><p class="card-num" style="font-size:40px;margin-top:auto">300–500 € / lună</p><p class="card-d">În funcție de pachet. Nu e obligatorie.</p></div>
+<div class="card rise" style="--i:3;gap:18px;padding:44px 48px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><p class="card-t">Promovare</p><p class="lead">Reclame pe Facebook, Instagram, TikTok și Google, plus filme video cu utilajele, ca aplicația să ajungă la clienți noi.</p><p class="card-num" style="font-size:40px;margin-top:auto">Ofertă separată</p><p class="card-d">După ce stabilim împreună obiectivele și bugetul.</p></div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 19</p></div>
+</section>
+<section id="multumim" class="dark" lang="ro">
+<div style="display:flex;gap:80px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:30px;width:900px">
+<p class="eyebrow rise" style="--i:0">Întrebări?</p>
+<h1 class="rise" style="--i:1">Mulțumim!</h1>
+<p class="lead rise" style="--i:2">Să construim împreună aplicația Rocka Genco.</p>
+<div class="card rise" style="--i:3;gap:10px">
+<p class="card-t">Avaléya MediaWeb</p>
+<p class="card-d">Email: avaleyamediawebb@gmail.com</p>
+<p class="card-d">WhatsApp: 0742 652 414</p>
+<p class="card-d">Site: avaleyamediaweb.com</p>
+<p class="card-d">Demo-ul aplicației: <span class="hl">avaleyamediaweb.com/asfalto</span></p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:28px;align-items:center;width:684px">
+<div class="pop" style="--i:3;background:#FBFCFE;border-radius:28px;padding:36px 44px"><img src="img/rocka-logo.png" alt="Logo Rocka Genco" style="width:500px;height:172px;object-fit:contain"></div>
+<p class="card-num fade" style="--i:5;color:#5AA9FF">×</p>
+<img class="pop" style="--i:6;width:330px;height:240px;object-fit:contain" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb">
+</div>
+</div>
+<div class="foot"><img class="foot-logo" src="img/avaleya-emblema.png" alt="Logo Avaléya MediaWeb"><p class="foot-name"><b>AVALÉYA</b> MEDIA<span>WEB</span></p><p class="foot-pg">Rocka Genco · 15.12.2026 · 20</p></div>
+</section>
+</div></div>
+<div class="prog" id="bar"></div>
+<div class="rot" id="rot">Pentru ecran mare, întoarce telefonul</div>
+<div class="ui" id="ui">
+<button id="prev" aria-label="Slide-ul anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+<span class="cnt" id="cnt">1 / 1</span>
+<button id="next" aria-label="Slide-ul următor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+<button id="full" aria-label="Ecran complet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</div>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), S = [].slice.call(stage.children), N = S.length, i = 0;
+  var cnt = document.getElementById('cnt'), bar = document.getElementById('bar'), ui = document.getElementById('ui');
+  function fit() { var s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')'; }
+  function show(n, push) {
+    n = Math.max(0, Math.min(N - 1, n));
+    S.forEach(function (el, k) {
+      var on = k === n; el.classList.toggle('on', on);
+      el.querySelectorAll('video').forEach(function (v) { try { if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); } catch (e) {} });
+    });
+    i = n; cnt.textContent = (n + 1) + ' / ' + N; bar.style.width = ((n + 1) / N * 100) + '%';
+    try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) {}
+  }
+  function go(d) { show(i + d); }
+  var t; function wake() { ui.classList.remove('hide'); clearTimeout(t); t = setTimeout(function () { ui.classList.add('hide'); }, 2600); }
+  document.getElementById('prev').onclick = function (e) { e.stopPropagation(); go(-1); wake(); };
+  document.getElementById('next').onclick = function (e) { e.stopPropagation(); go(1); wake(); };
+  document.getElementById('full').onclick = function (e) {
+    e.stopPropagation(); var d = document, el = d.documentElement;
+    try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (er) {}
+  };
+  addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(-1); }
+    else if (k === 'Home') show(0); else if (k === 'End') show(N - 1);
+    else if (k === 'f' || k === 'F') document.getElementById('full').click();
+  });
+  var x0 = null, y0 = 0, moved = false;
+  addEventListener('touchstart', function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; moved = false; } }, { passive: true });
+  addEventListener('touchmove', function () { moved = true; }, { passive: true });
+  addEventListener('touchend', function (e) {
+    if (x0 === null) return; var t2 = e.changedTouches[0], dx = t2.clientX - x0, dy = t2.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1);
+  });
+  addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.ui')) return; go(e.clientX < innerWidth / 3 ? -1 : 1); wake(); });
+  addEventListener('mousemove', wake);
+  addEventListener('resize', fit);
+  addEventListener('hashchange', function () { var h = parseInt((location.hash || '').slice(1), 10); if (h > 0 && h - 1 !== i) show(h - 1); });
+  setTimeout(function () { var r = document.getElementById('rot'); if (r) r.classList.add('gone'); }, 5000);
+  fit(); var h = parseInt((location.hash || '').slice(1), 10); show(h > 0 ? h - 1 : 0); wake();
+})();
+</script>
+</body>
+</html>
