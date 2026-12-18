@@ -6,7 +6,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ff4a1c">
 <title>Comenzi</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" id="man" href="manifest.webmanifest">
+<script>
+(function(){try{
+  var m=location.hash.match(/k=([A-Za-z0-9]{20,64})/),k=m?m[1]:null;
+  if(!k){try{k=JSON.parse(localStorage.getItem('avl-comenzi-cheie'))}catch(e){}}
+  if(!k||!/^[A-Za-z0-9]{20,64}$/.test(k))return;
+  var b=location.origin+location.pathname;
+  var man={id:b,name:'Comenzi',short_name:'Comenzi',start_url:b+'#k='+k,scope:b,display:'standalone',background_color:'#ffffff',theme_color:'#ff4a1c',lang:'ro',
+    icons:[{src:b+'icon-192.png',sizes:'192x192',type:'image/png'},{src:b+'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:b+'icon-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  document.getElementById('man').href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));
+}catch(e){}})();
+</script>
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,6 +60,15 @@ header p{margin:6px 0 0;font-weight:500}
 .sync button{min-height:36px;padding:4px 12px;border-color:#120d0b;color:#120d0b;font-size:14px}
 #sync::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#120d0b;margin-right:7px;vertical-align:1px}
 #sync.off::before{background:#fff;box-shadow:0 0 0 2px #120d0b}
+#inst{background:#120d0b;color:#fff}
+.ihelp{background:#120d0b;color:#fff}
+.ihelp .in{max-width:1240px;margin:0 auto;padding:18px 20px;display:grid;gap:12px}
+.ihelp p{margin:0;font-size:16px;line-height:1.5}
+.ihelp ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:16px}
+.ihelp .row{display:flex;flex-wrap:wrap;gap:8px}
+.ihelp button{border-color:#fff;color:#fff}
+.ihelp .pri{color:#120d0b}
+.paste{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px}
 .lock{max-width:720px;margin:48px auto 80px;padding:0 20px}
 .lock p{font-size:17px}
 .mig{background:var(--soft);border:2px solid var(--acc);border-radius:12px;padding:14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -56,7 +76,7 @@ header p{margin:6px 0 0;font-weight:500}
 </style>
 <header><div class="in">
   <div><h1>Comenzi</h1><p>Clienta, adresa, produsele și banii, într-un singur loc.</p>
-    <p class="sync" id="syncRow" hidden><span id="sync" role="status">Se încarcă…</span><button type="button" id="share">Copiază linkul</button></p></div>
+    <p class="sync" id="syncRow" hidden><span id="sync" role="status">Se încarcă…</span><button type="button" id="share">Copiază linkul</button><button type="button" id="inst" hidden>Instalează pe telefon</button></p></div>
   <div class="tiles" id="tiles" role="group" aria-label="Încasări">
     <button type="button" class="tile" id="tIn" data-f="incasat" aria-pressed="false"><span>Efectiv încasat</span><b id="sIn">0 lei</b></button>
     <button type="button" class="tile due" id="tDue" data-f="deincasat" aria-pressed="false"><span>De încasat</span><b id="sDue">0 lei</b></button>
@@ -113,9 +133,17 @@ label small{font-weight:400;color:var(--mut)}
 .prag input{width:72px;flex:none;text-align:center}
 #stocMsg{margin:8px 0 0;min-height:0}
 </style>
+<section class="ihelp" id="ihelp" hidden aria-labelledby="ihT"><div class="in">
+  <p id="ihT"><b>Instalează aplicația Comenzi pe telefon</b></p>
+  <div id="ihBody"></div>
+  <div class="row"><button type="button" class="pri" id="ihCopy">Copiază linkul</button><button type="button" id="ihClose">Închide</button></div>
+</div></section>
+
 <section class="lock" id="lock" hidden aria-labelledby="hLock">
   <h2 id="hLock">Deschide linkul complet</h2>
-  <p id="lockTxt">Comenzile se văd doar din linkul complet, cel care se termină cu <b>#k=</b> și o cheie. Deschide-l din mesajul în care l-ai primit.</p>
+  <p id="lockTxt">Comenzile se văd doar din linkul complet, cel care se termină cu <b>#k=</b> și o cheie. Lipește-l aici o singură dată și aplicația îl ține minte.</p>
+  <div class="paste"><input id="pasteIn" placeholder="Lipește linkul complet" aria-label="Linkul complet" autocomplete="off"><button type="button" class="pri" id="pasteBtn">Deschide</button></div>
+  <p class="hint" id="pasteMsg" role="status"></p>
 </section>
 
 <div id="app">
@@ -300,7 +328,7 @@ async function rpc(fn, body, retry = true) {
   throw {code: 'net'};
 }
 function handleErr(e) {
-  if (e && e.code === '28000') { lock('Linkul nu e valid. Deschide-l din nou din mesajul în care l-ai primit.'); return; }
+  if (e && e.code === '28000') { try { localStorage.removeItem(KK); } catch (x) {} lock('Linkul nu e valid. Lipește aici linkul complet, așa cum l-ai primit.'); return; }
   setSync('off');
 }
 function apply(d) {
@@ -733,6 +761,42 @@ $('migBtn').addEventListener('click', async () => {
 $('migNo').addEventListener('click', () => { keep(KUP, true); $('mig').hidden = true; });
 
 $('share').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(location.origin + location.pathname + '#k=' + KEY); flash(b, 'Link copiat'); } catch (err) { flash(b, 'Nu s-a putut copia'); }
+});
+
+/* ---- lipește linkul (aplicația instalată pornită fără cheie) ---- */
+$('pasteBtn').addEventListener('click', () => {
+  const m = $('pasteIn').value.match(/k=([A-Za-z0-9]{20,64})/) || $('pasteIn').value.trim().match(/^([A-Za-z0-9]{20,64})$/);
+  if (!m) { $('pasteMsg').textContent = 'Linkul nu e complet: trebuie să se termine cu #k= și cheia.'; return; }
+  keep(KK, m[1]);
+  location.replace(location.pathname + '#k=' + m[1]); location.reload();
+});
+$('pasteIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('pasteBtn').click(); } });
+
+/* ---- instalare pe telefon ---- */
+const UA = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(UA);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let bip = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; if (!standalone && KEY) $('inst').hidden = false; });
+addEventListener('appinstalled', () => { $('inst').hidden = true; $('ihelp').hidden = true; });
+if (!standalone && KEY && (isIOS || isAndroid)) $('inst').hidden = false;
+$('inst').addEventListener('click', async () => {
+  if (bip) { bip.prompt(); try { await bip.userChoice; } catch (e) {} bip = null; return; }
+  const inApp = /FBAN|FBAV|Instagram|WhatsApp|Messenger|Line\/|GSA\/|Claude/i.test(UA);
+  $('ihBody').innerHTML = isIOS
+    ? `<ol>${inApp || /CriOS|FxiOS|EdgiOS/.test(UA) ? '<li>Apasă <b>Copiază linkul</b>, deschide <b>Safari</b> și lipește linkul sus, în bara de adrese.</li>' : '<li>Dacă pagina nu e deschisă direct în <b>Safari</b> (de ex. din WhatsApp sau Claude), apasă <b>Copiază linkul</b> și lipește-l în Safari.</li>'}
+       <li>În Safari, apasă butonul <b>Partajează</b> (pătratul cu săgeată în sus, jos în ecran).</li>
+       <li>Alege <b>Adaugă pe ecranul principal</b>, apoi <b>Adaugă</b>.</li></ol>`
+    : `<ol>${inApp ? '<li>Apasă <b>Copiază linkul</b>, deschide <b>Chrome</b> și lipește linkul în bara de adrese.</li>' : ''}
+       <li>În Chrome, apasă meniul <b>⋮</b> (sus, dreapta).</li>
+       <li>Alege <b>Instalează aplicația</b> sau <b>Adaugă pe ecranul de pornire</b>, apoi confirmă.</li></ol>`;
+  $('ihelp').hidden = false; $('ihelp').scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+$('ihClose').addEventListener('click', () => { $('ihelp').hidden = true; });
+$('ihCopy').addEventListener('click', async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText(location.origin + location.pathname + '#k=' + KEY); flash(b, 'Link copiat'); } catch (err) { flash(b, 'Nu s-a putut copia'); }
 });
