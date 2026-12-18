@@ -17,6 +17,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141110,#f4ede9);--mut:light-dark(#625b57,#b4a8a2);--acc:light-dark(#ff4a1c,#ff6a42);--soft:light-dark(#f6f2ef,#1c1512);--line:light-dark(#e3ddd9,#3a2e29);--fld:light-dark(#ffffff,#0c0806);--ok:light-dark(#1d7a4b,#5fd39a);--tile:light-dark(#ffffff,#120d0b)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -44,10 +45,19 @@ header p{margin:6px 0 0;font-weight:500}
 .tile b{display:block;font:800 clamp(28px,5vw,36px)/1.1 "Sofia Sans Condensed",sans-serif;margin-top:2px}
 .tile.due b{color:var(--acc)}
 .tile[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0;font-size:14px;font-weight:600}
+.sync button{min-height:36px;padding:4px 12px;border-color:#120d0b;color:#120d0b;font-size:14px}
+#sync::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#120d0b;margin-right:7px;vertical-align:1px}
+#sync.off::before{background:#fff;box-shadow:0 0 0 2px #120d0b}
+.lock{max-width:720px;margin:48px auto 80px;padding:0 20px}
+.lock p{font-size:17px}
+.mig{background:var(--soft);border:2px solid var(--acc);border-radius:12px;padding:14px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mig p{margin:0;flex:1 1 240px;font-weight:600}
 </style>
 <header><div class="in">
-  <div><h1>Comenzi</h1><p>Clienta, adresa, produsele și banii, într-un singur loc.</p></div>
-  <div class="tiles" role="group" aria-label="Încasări">
+  <div><h1>Comenzi</h1><p>Clienta, adresa, produsele și banii, într-un singur loc.</p>
+    <p class="sync" id="syncRow" hidden><span id="sync" role="status">Se încarcă…</span><button type="button" id="share">Copiază linkul</button></p></div>
+  <div class="tiles" id="tiles" role="group" aria-label="Încasări">
     <button type="button" class="tile" id="tIn" data-f="incasat" aria-pressed="false"><span>Efectiv încasat</span><b id="sIn">0 lei</b></button>
     <button type="button" class="tile due" id="tDue" data-f="deincasat" aria-pressed="false"><span>De încasat</span><b id="sDue">0 lei</b></button>
     <button type="button" class="tile" id="tStoc"><span>În stoc</span><b id="sStoc">0 buc</b></button>
@@ -103,6 +113,12 @@ label small{font-weight:400;color:var(--mut)}
 .prag input{width:72px;flex:none;text-align:center}
 #stocMsg{margin:8px 0 0;min-height:0}
 </style>
+<section class="lock" id="lock" hidden aria-labelledby="hLock">
+  <h2 id="hLock">Deschide linkul complet</h2>
+  <p id="lockTxt">Comenzile se văd doar din linkul complet, cel care se termină cu <b>#k=</b> și o cheie. Deschide-l din mesajul în care l-ai primit.</p>
+</section>
+
+<div id="app">
 <section class="stoc" id="stocBox" aria-labelledby="hStoc"><div class="in">
   <div class="fh"><h2 id="hStoc">Stoc</h2><span id="stocTot"></span></div>
   <p class="alert" id="alert" role="alert"></p>
@@ -209,21 +225,25 @@ label.ck{display:inline-flex;align-items:center;gap:10px;margin:0;min-height:44p
     <button type="button" id="xRes">Restaurează</button>
     <input type="file" id="resFile" accept=".json,application/json" hidden>
   </div>
-  <p class="note">Excelul ia comenzile afișate acum în listă. Comenzile se păstrează pe acest dispozitiv; fă un backup din când în când.</p>
+  <p class="note">Excelul ia comenzile afișate acum în listă. Comenzile se salvează în link: oricine are linkul complet le vede și poate adăuga.</p>
+  <div class="mig" id="mig" hidden><p id="migTxt"></p><button type="button" class="pri" id="migBtn">Urcă-le în link</button><button type="button" id="migNo">Ignoră</button></div>
   <p id="state" class="muted"></p>
   <div id="list"></div>
 </section>
 </main>
+</div>
 
 <script>
 {
-const K = 'avl-comenzi-v1', KS = 'avl-comenzi-stoc', KD = 'avl-comenzi-draft';
-const DEF_STOC = [{p:'Pantaloni', q:12}, {p:'Pulovere', q:11}, {p:'Cămăși', q:9}, {p:'Jachete', q:5}, {p:'Compleuri', q:2}, {p:'Rochii', q:2}];
+const API = 'https://c--07baa3c1-2527-49cd-b437-efc96fd3832d-prod.lovable.cloud/rest/v1/rpc/';
+const PUB = 'sb_publishable_BP2I1Eyo-_C_vCRDPFXy1A__hiqbLhU';
+const KD = 'avl-comenzi-draft', KK = 'avl-comenzi-cheie', KL = 'avl-comenzi-v1', KLS = 'avl-comenzi-stoc', KUP = 'avl-comenzi-urcat';
 const JUDETE = ['Alba','Arad','Argeș','Bacău','Bihor','Bistrița-Năsăud','Botoșani','Brașov','Brăila','București','Buzău','Caraș-Severin','Călărași','Cluj','Constanța','Covasna','Dâmbovița','Dolj','Galați','Giurgiu','Gorj','Harghita','Hunedoara','Ialomița','Iași','Ilfov','Maramureș','Mehedinți','Mureș','Neamț','Olt','Prahova','Satu Mare','Sălaj','Sibiu','Suceava','Teleorman','Timiș','Tulcea','Vaslui','Vâlcea','Vrancea'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
 const num = v => {
   let s = String(v ?? '').replace(/\s|lei/gi, '');
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
@@ -232,30 +252,80 @@ const num = v => {
 const r2 = n => Math.round((+n || 0) * 100) / 100;
 const lei = n => r2(n).toLocaleString('ro-RO', {maximumFractionDigits: 2}) + ' lei';
 const pad = n => String(n).padStart(2, '0');
+const ora = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const dZi = t => { const d = new Date(t); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
 const dOra = t => { try { return new Date(t).toLocaleString('ro-RO', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}); } catch (e) { return ''; } };
 const fields = ['nume', 'tel', 'email', 'localitate', 'judet', 'adresa', 'cnp', 'total', 'avans', 'obs'];
 const blank = () => ({id: null, nume:'', tel:'', email:'', localitate:'', judet:'', adresa:'', cnp:'', total:'', avans:'', obs:'', totalManual:false, linii:[{p:'', m:'', c:1, pr:''}]});
+const newId = () => 'c' + Date.now().toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('');
 
-let orders = load(K, []); if (!Array.isArray(orders)) orders = [];
-let stoc = load(KS, null); if (!Array.isArray(stoc)) stoc = DEF_STOC.map(x => ({...x}));
+/* ---- cheia din link ---- */
+const hk = (location.hash.match(/k=([A-Za-z0-9]{20,64})/) || [])[1];
+const KEY = hk || load(KK, null);
+if (hk) keep(KK, hk); else if (KEY) history.replaceState(null, '', location.pathname + '#k=' + KEY);
+
+let orders = [], stoc = [], prag = 10, ver = null, loaded = false, busy = 0, queue = Promise.resolve();
 let st = load(KD, null); if (!st || !Array.isArray(st.linii) || !st.linii.length) st = blank();
 let filt = 'toate', armed = null, armT = null, draftT = null, warnSig = '', sArm = null, sArmT = null;
 const sItem = p => stoc.find(x => x.p === p);
-
-try { navigator.storage?.persist?.(); } catch (e) {}
-
 const restOf = o => Math.max(0, r2((o.total || 0) - (o.incasat || 0)));
 const prodTxt = p => `${p.cant} × ${p.produs}${p.marime ? ' (' + p.marime + ')' : ''}${p.pret ? ' · ' + lei(p.pret) : ''}`;
 
-function saveOrders() {
-  if (!keep(K, orders)) { say('Nu mai e loc de salvare pe acest dispozitiv. Fă un backup și șterge comenzi vechi.', 1); return false; }
-  return true;
-}
 function saveDraft() { clearTimeout(draftT); draftT = setTimeout(() => keep(KD, st), 300); }
 function say(t, bad, focusId) {
   const m = $('msg'); m.textContent = t; m.classList.toggle('bad', !!bad);
   if (focusId && $(focusId)) $(focusId).focus();
+}
+function setSync(k) {
+  const el = $('sync'); el.classList.toggle('off', k === 'off');
+  el.textContent = k === 'save' ? 'Se salvează…' : k === 'off' ? 'Fără legătură, reîncerc…' : 'Sincronizat · ' + ora();
+}
+function lock(txt) {
+  $('app').hidden = true; $('tiles').hidden = true; $('syncRow').hidden = true; $('lock').hidden = false;
+  if (txt) $('lockTxt').textContent = txt;
+}
+
+/* ---- legătura cu baza de date ---- */
+async function rpc(fn, body, retry = true) {
+  for (let t = 0; t < (retry ? 2 : 1); t++) {
+    let r;
+    try {
+      r = await fetch(API + fn, {method: 'POST', headers: {apikey: PUB, 'Content-Type': 'application/json'}, body: JSON.stringify({k: KEY, ...body})});
+    } catch (e) { if (t || !retry) throw {code: 'net'}; await wait(900); continue; }
+    const d = await r.json().catch(() => null);
+    if (r.ok) return d;
+    if (r.status >= 500 && retry && !t) { await wait(900); continue; }
+    throw {code: d?.code || String(r.status), message: d?.message || ''};
+  }
+  throw {code: 'net'};
+}
+function handleErr(e) {
+  if (e && e.code === '28000') { lock('Linkul nu e valid. Deschide-l din nou din mesajul în care l-ai primit.'); return; }
+  setSync('off');
+}
+function apply(d) {
+  if (!d || !Array.isArray(d.comenzi)) return;
+  ver = d.versiune; prag = d.prag ?? 10; stoc = d.stoc || []; orders = d.comenzi;
+  loaded = true;
+  if (document.activeElement !== $('prag')) $('prag').value = prag;
+  renderStock(); updateSelects(); renderList(); setSync('ok');
+}
+async function refresh() {
+  try { apply(await rpc('cmz_stare', {})); } catch (e) { handleErr(e); }
+}
+function act(fn, body, opt = {}) {
+  const run = async () => {
+    busy++; setSync('save');
+    try { apply(await rpc(fn, body, opt.retry !== false)); return true; }
+    catch (e) { handleErr(e); if (e.code !== '28000') refresh(); return false; }
+    finally { busy--; }
+  };
+  const p = queue.then(run, run); queue = p.catch(() => {}); return p;
+}
+async function poll() {
+  if (!KEY || document.hidden || busy || !$('lock').hidden) return;
+  try { const v = await rpc('cmz_versiune', {}); if (v !== ver) apply(await rpc('cmz_stare', {})); else setSync('ok'); }
+  catch (e) { handleErr(e); }
 }
 
 $('judet').innerHTML = '<option value="">Alege județul…</option>' + JUDETE.map(j => `<option>${j}</option>`).join('');
@@ -271,13 +341,9 @@ function opts(sel) {
 }
 
 /* ---- stoc ---- */
-const KPR = 'avl-comenzi-prag';
-let prag = parseInt(load(KPR, 10), 10); if (!isFinite(prag) || prag < 0) prag = 10;
-$('prag').value = prag;
-function saveStock() { keep(KS, stoc); }
 const sold = p => orders.reduce((a, o) => a + (o.dinStoc ? (o.produse || []).reduce((b, l) => b + (l.produs === p ? l.cant || 0 : 0), 0) : 0), 0);
 const stockTotal = () => stoc.reduce((a, s) => a + Math.max(0, s.q), 0);
-const isCrit = () => stockTotal() <= prag;
+const isCrit = () => loaded && stockTotal() <= prag;
 function badge(q) { return q <= 0 ? 'epuizat' : q <= 2 ? 'stoc mic' : ''; }
 function sub(s) { const b = badge(s.q); return `vândute ${sold(s.p)}${b ? ' · <b>' + b + '</b>' : ''}`; }
 function stockCard(s, i) {
@@ -292,9 +358,9 @@ function stockCard(s, i) {
 }
 function renderStock() {
   const tot = stockTotal(), vand = stoc.reduce((a, s) => a + sold(s.p), 0), crit = isCrit();
-  $('sStoc').textContent = tot + ' buc';
+  $('sStoc').textContent = loaded ? tot + ' buc' : '–';
   $('tStoc').classList.toggle('due', crit);
-  $('stocTot').textContent = `${tot} buc rămase · ${vand} vândute`;
+  $('stocTot').textContent = loaded ? `${tot} buc rămase · ${vand} vândute` : 'Se încarcă…';
   $('stocBox').classList.toggle('crit', crit);
   $('alert').textContent = crit ? `Stoc critic: mai ai doar ${tot} ${tot === 1 ? 'articol' : 'articole'} în total. E momentul să aduci marfă.` : '';
   const box = $('stocList'), cards = box.querySelectorAll('.sc');
@@ -307,46 +373,47 @@ function renderStock() {
     c.querySelector('[data-sold]').innerHTML = sub(s);
   });
 }
-function stockChanged() { saveStock(); renderStock(); updateSelects(); }
-function moveStock(lines, sign) {
-  (lines || []).forEach(l => { const s = sItem(l.produs); if (s) s.q = s.q + sign * (l.cant || 0); });
-  stockChanged();
-}
 $('prag').addEventListener('change', e => {
   const v = parseInt(e.target.value, 10);
-  if (isFinite(v) && v >= 0) { prag = v; keep(KPR, prag); } else e.target.value = prag;
-  renderStock();
+  if (isFinite(v) && v >= 0) { prag = v; renderStock(); act('cmz_prag', {v}); } else e.target.value = prag;
 });
 $('stocList').addEventListener('click', e => {
   const r = e.target.closest('.sc'); if (!r) return;
   const s = stoc[+r.dataset.i]; if (!s) return;
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.s) { s.q = s.q + +b.dataset.s; stockChanged(); return; }
+  if (b.dataset.s) {
+    const d = +b.dataset.s; s.q += d; renderStock(); updateSelects();
+    act('cmz_stoc_op', {actiune: 'delta', p: s.p, valoare: d}, {retry: false}); return;
+  }
   if (b.hasAttribute('data-x')) {
     if (sArm !== s.p) { clearTimeout(sArmT); sArm = s.p; renderStock(); sArmT = setTimeout(() => { sArm = null; renderStock(); }, 3500); return; }
     clearTimeout(sArmT); sArm = null;
-    stoc = stoc.filter(x => x !== s); stockChanged();
-    $('stocMsg').textContent = s.p + ' a fost scos din stoc.';
+    stoc = stoc.filter(x => x !== s); renderStock(); updateSelects();
+    act('cmz_stoc_op', {actiune: 'scoate', p: s.p}).then(ok => { $('stocMsg').textContent = ok ? s.p + ' a fost scos din stoc.' : 'Nu s-a salvat. Încearcă din nou.'; });
   }
 });
 $('stocList').addEventListener('change', e => {
   const inp = e.target.closest('[data-q]'); if (!inp) return;
   const s = stoc[+inp.closest('.sc').dataset.i]; if (!s) return;
   const v = parseInt(inp.value, 10);
-  if (isFinite(v)) s.q = v; else inp.value = s.q;
-  stockChanged();
+  if (!isFinite(v)) { inp.value = s.q; return; }
+  s.q = v; renderStock(); updateSelects();
+  act('cmz_stoc_op', {actiune: 'set', p: s.p, valoare: v});
 });
 $('addP').addEventListener('click', () => {
   const p = $('newP').value.trim(), q = parseInt($('newQ').value, 10) || 0;
   if (!p) { $('newP').focus(); return; }
+  if (!loaded) { $('stocMsg').textContent = 'Se încarcă stocul, încearcă în câteva secunde.'; return; }
   const ex = stoc.find(x => x.p.toLowerCase() === p.toLowerCase());
-  if (ex) { ex.q += q; $('stocMsg').textContent = `Am adăugat ${q} buc la ${ex.p}.`; }
-  else { stoc.push({p, q}); $('stocMsg').textContent = `${p} a fost adăugat în stoc.`; }
   $('newP').value = ''; $('newQ').value = '';
-  stockChanged();
+  act('cmz_stoc_op', {actiune: 'adauga', p, valoare: q}, {retry: false}).then(ok => {
+    $('stocMsg').textContent = !ok ? 'Nu s-a salvat. Încearcă din nou.' : ex ? `Am adăugat ${q} buc la ${ex.p}.` : `${p} a fost adăugat în stoc.`;
+  });
 });
 ['newP', 'newQ'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('addP').click(); } }));
 $('tStoc').addEventListener('click', () => $('stocBox').scrollIntoView({behavior: 'smooth', block: 'start'}));
+
+/* ---- formular ---- */
 function renderLines() {
   const one = st.linii.length < 2;
   $('lines').innerHTML = st.linii.map((l, i) => `<div class="line" data-i="${i}">
@@ -390,7 +457,6 @@ fields.forEach(k => $(k).addEventListener('input', e => {
 }));
 $('total').addEventListener('blur', () => { if (!st.totalManual) syncMoney(); });
 $('judet').addEventListener('change', e => { st.judet = e.target.value; saveDraft(); });
-
 $('lines').addEventListener('input', e => {
   const row = e.target.closest('.line'), k = e.target.dataset.k;
   if (!row || !k) return;
@@ -414,8 +480,10 @@ $('add').addEventListener('click', () => {
 });
 $('cancel').addEventListener('click', () => { st = blank(); keep(KD, st); fillForm(); say(''); });
 
-$('f').addEventListener('submit', e => {
+$('f').addEventListener('submit', async e => {
   e.preventDefault();
+  if ($('save').disabled) return;
+  if (!loaded) return say('Se încarcă datele din link, încearcă în câteva secunde.', 1);
   const nume = st.nume.trim(), adresa = st.adresa.trim();
   const linii = st.linii.filter(l => l.p).map(l => ({produs: l.p, marime: String(l.m || '').trim(), cant: Math.max(1, parseInt(l.c, 10) || 1), pret: num(l.pr)}));
   if (!nume) return say('Scrie numele clientei.', 1, 'nume');
@@ -432,21 +500,24 @@ $('f').addEventListener('submit', e => {
   const sig = JSON.stringify(need) + (old ? old.id : '');
   if (short.length && warnSig !== sig) { warnSig = sig; return say(`Stoc insuficient: ${short.join(', ')}. Apasă încă o dată „Salvează” dacă vrei s-o salvezi oricum.`, 1); }
   warnSig = '';
+  let data;
   if (old) {
-    if (old.dinStoc) moveStock(old.produse, 1);
     const paidAll = old.total > 0 && (old.incasat || 0) >= old.total;
-    Object.assign(old, base, {incasat: paidAll ? Math.max(total, avans) : avans, modificat: Date.now(), dinStoc: true});
+    data = {...old, ...base, incasat: paidAll ? Math.max(total, avans) : avans, modificat: Date.now()};
   } else {
-    const nr = orders.reduce((m, o) => Math.max(m, o.nr || 0), 0) + 1;
-    orders.unshift({id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nr, creat: Date.now(), ...base, incasat: avans, facturata: false, livrata: false, dinStoc: true});
+    if (!st.newId) st.newId = newId();
+    data = {...base, id: st.newId, creat: Date.now(), incasat: avans, facturata: false, livrata: false};
   }
-  moveStock(linii, -1);
-  if (!saveOrders()) return;
-  st = blank(); keep(KD, st); fillForm(); renderList();
+  $('save').disabled = true; say('Se salvează…');
+  const ok = await act('cmz_salveaza', {c: data});
+  $('save').disabled = false;
+  if (!ok) return say('Comanda nu s-a salvat. Verifică internetul și apasă din nou „Salvează”.', 1);
+  st = blank(); keep(KD, st); fillForm();
   const crit = isCrit() ? ` Atenție: stoc critic, mai ai ${stockTotal()} articole.` : '';
   say((old ? `Comanda #${old.nr} a fost actualizată.` : `Comanda pentru ${nume} a fost salvată și scăzută din stoc.`) + crit, !!crit);
 });
 
+/* ---- lista de comenzi ---- */
 function card(o) {
   const rest = restOf(o), paid = o.total > 0 && rest === 0;
   const pr = (o.produse || []).map(p => `<li>${esc(prodTxt(p))}</li>`).join('');
@@ -473,7 +544,6 @@ function card(o) {
     </div>
   </article>`;
 }
-
 function shownOrders() {
   const q = $('q').value.trim().toLowerCase();
   return orders.filter(o => {
@@ -485,13 +555,15 @@ function shownOrders() {
   });
 }
 function renderList() {
-  $('sIn').textContent = lei(orders.reduce((a, o) => a + (o.incasat || 0), 0));
-  $('sDue').textContent = lei(orders.reduce((a, o) => a + restOf(o), 0));
+  $('sIn').textContent = loaded ? lei(orders.reduce((a, o) => a + (o.incasat || 0), 0)) : '–';
+  $('sDue').textContent = loaded ? lei(orders.reduce((a, o) => a + restOf(o), 0)) : '–';
   $('fs').value = filt;
   document.querySelectorAll('.tile[data-f]').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.f === filt)));
   const shown = shownOrders();
+  const focusId = document.activeElement?.closest?.('#list .ord')?.dataset.id, focusSel = document.activeElement?.dataset?.c ? `input[data-c="${document.activeElement.dataset.c}"]` : document.activeElement?.dataset?.a ? `[data-a="${document.activeElement.dataset.a}"]` : null;
   $('list').innerHTML = shown.map(card).join('');
-  $('state').textContent = !orders.length ? 'Nicio comandă încă. Prima apare aici după ce apeși „Salvează comanda”.' : !shown.length ? 'Nicio comandă pentru filtrul ales.' : '';
+  if (focusId && focusSel) [...document.querySelectorAll('#list .ord')].find(x => x.dataset.id === focusId)?.querySelector(focusSel)?.focus({preventScroll: true});
+  $('state').textContent = !loaded ? 'Se încarcă comenzile…' : !orders.length ? 'Nicio comandă încă. Prima apare aici după ce apeși „Salvează comanda”.' : !shown.length ? 'Nicio comandă pentru filtrul ales.' : '';
   $('state').hidden = !$('state').textContent;
 }
 $('q').addEventListener('input', renderList);
@@ -507,7 +579,7 @@ function invoiceText(o) {
     'CNP: ' + (o.cnp || '-'),
     'Telefon: ' + (o.tel || '-'),
     o.email ? 'Email: ' + o.email : '',
-    'Adresă: ' + o.adresa.replace(/\n/g, ', '),
+    'Adresă: ' + (o.adresa || '').replace(/\n/g, ', '),
     'Localitate: ' + (o.localitate || '-'),
     'Județ: ' + (o.judet || '-'),
     'Țara: România',
@@ -538,10 +610,11 @@ $('list').addEventListener('click', async e => {
     try { await navigator.clipboard.writeText(invoiceText(o)); flash(b, 'Copiat'); } catch (err) { flash(b, 'Nu s-a putut copia'); }
   } else if (a === 'pay') {
     const paid = restOf(o) === 0;
-    o.incasat = paid ? (o.avans || 0) : o.total; o.incasatLa = paid ? null : Date.now();
-    saveOrders(); renderList();
+    const patch = {incasat: paid ? (o.avans || 0) : o.total, incasatLa: paid ? null : Date.now()};
+    Object.assign(o, patch); renderList();
+    act('cmz_modifica', {cid: id, patch});
   } else if (a === 'ed') {
-    st = {id: o.id, nume: o.nume, tel: o.tel || '', email: o.email || '', localitate: o.localitate || '', judet: o.judet || '', adresa: o.adresa, cnp: o.cnp || '',
+    st = {id: o.id, nume: o.nume, tel: o.tel || '', email: o.email || '', localitate: o.localitate || '', judet: o.judet || '', adresa: o.adresa || '', cnp: o.cnp || '',
       total: o.total ? String(o.total).replace('.', ',') : '', avans: o.avans ? String(o.avans).replace('.', ',') : '', obs: o.obs || '', totalManual: true,
       linii: (o.produse || []).map(p => ({p: p.produs, m: p.marime || '', c: p.cant, pr: p.pret ? String(p.pret).replace('.', ',') : ''}))};
     if (!st.linii.length) st.linii.push({p:'', m:'', c:1, pr:''});
@@ -550,22 +623,19 @@ $('list').addEventListener('click', async e => {
   } else if (a === 'del') {
     const back = o.dinStoc && !o.livrata;
     if (armed !== id) { disarm(); armed = id; b.textContent = back ? 'Sigur? Marfa revine în stoc' : 'Sigur? Șterge'; b.classList.add('arm'); armT = setTimeout(disarm, 4000); return; }
-    disarm();
-    if (back) moveStock(o.produse, 1);
-    orders = orders.filter(x => x.id !== id);
+    disarm(); b.disabled = true;
     if (st.id === id) { st = blank(); keep(KD, st); fillForm(); }
-    saveOrders(); renderList(); renderStock();
+    act('cmz_sterge', {cid: id});
   }
 });
-
 $('list').addEventListener('change', e => {
   const c = e.target.closest('input[data-c]'); if (!c) return;
   const art = c.closest('.ord'); const o = orders.find(x => x.id === art.dataset.id); if (!o) return;
-  const k = c.dataset.c;
-  o[k] = c.checked; o[k + 'La'] = c.checked ? Date.now() : null;
-  saveOrders();
+  const k = c.dataset.c, patch = {[k]: c.checked, [k + 'La']: c.checked ? Date.now() : null};
+  Object.assign(o, patch);
   art.outerHTML = card(o);
   [...document.querySelectorAll('#list .ord')].find(x => x.dataset.id === o.id)?.querySelector(`input[data-c="${k}"]`)?.focus();
+  act('cmz_modifica', {cid: o.id, patch});
 });
 
 /* ---- export ---- */
@@ -600,7 +670,6 @@ async function exportSheet(file, sheet, cols, rows, btn) {
   }
   btn.disabled = false; btn.textContent = old;
 }
-
 const ORD_COLS = ['Nr. comandă','Data','Client','CNP','Telefon','Email','Adresă','Localitate','Județ','Țara','Produs','Mărime','UM','Cantitate','Preț unitar (lei)','Valoare (lei)','Total comandă (lei)','Avans (lei)','Încasat (lei)','De încasat (lei)','Factură făcută','Livrată','Observații'];
 $('xOrd').addEventListener('click', e => {
   const list = shownOrders().slice().sort((a, b) => (a.nr || 0) - (b.nr || 0));
@@ -617,7 +686,6 @@ $('xOrd').addEventListener('click', e => {
   })));
   exportSheet('comenzi-' + today(), 'Comenzi', ORD_COLS, rows, e.currentTarget);
 });
-
 const CLI_COLS = ['Denumire','CIF/CNP','Adresă','Localitate','Județ','Țara','Telefon','Email'];
 $('xCli').addEventListener('click', e => {
   const seen = new Map();
@@ -628,37 +696,57 @@ $('xCli').addEventListener('click', e => {
   if (!seen.size) return flash(e.currentTarget, 'Nu sunt clienți');
   exportSheet('clienti-' + today(), 'Clienti', CLI_COLS, [...seen.values()], e.currentTarget);
 });
-
+$('xStoc').addEventListener('click', e => {
+  exportSheet('stoc-' + today(), 'Stoc', ['Produs', 'Rămase (buc)', 'Vândute (buc)'], stoc.map(s => ({'Produs': s.p, 'Rămase (buc)': s.q, 'Vândute (buc)': sold(s.p)})), e.currentTarget);
+});
 $('xBak').addEventListener('click', () => {
-  download('backup-comenzi-' + today() + '.json', new Blob([JSON.stringify({v: 2, salvat: Date.now(), stoc, prag, comenzi: orders}, null, 1)], {type: 'application/json'}));
+  download('backup-comenzi-' + today() + '.json', new Blob([JSON.stringify({v: 3, salvat: Date.now(), stoc, prag, comenzi: orders}, null, 1)], {type: 'application/json'}));
 });
 $('xRes').addEventListener('click', () => $('resFile').click());
 $('resFile').addEventListener('change', async e => {
   const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    const inc = Array.isArray(d) ? d : d.comenzi;
-    if (!Array.isArray(inc)) throw 0;
-    const have = new Set(orders.map(o => o.id)), fresh = !orders.length;
-    const add = inc.filter(o => o && o.id && o.nume && !have.has(o.id));
-    orders = [...orders, ...add].sort((a, b) => (b.creat || 0) - (a.creat || 0));
-    if (fresh && Array.isArray(d.stoc) && d.stoc.length) stoc = d.stoc.filter(x => x && x.p).map(x => ({p: String(x.p), q: parseInt(x.q, 10) || 0}));
-    if (fresh && isFinite(parseInt(d.prag, 10))) { prag = parseInt(d.prag, 10); keep(KPR, prag); $('prag').value = prag; }
-    saveOrders(); stockChanged(); renderList();
-    $('state').hidden = false; $('state').textContent = add.length ? `Am adăugat ${add.length} comenzi din backup.` : 'Backup-ul nu are comenzi noi.';
-  } catch (err) { $('state').hidden = false; $('state').textContent = 'Fișierul ales nu e un backup de comenzi.'; }
+  let d;
+  try { d = JSON.parse(await f.text()); if (!Array.isArray(Array.isArray(d) ? d : d.comenzi)) throw 0; }
+  catch (err) { $('state').hidden = false; $('state').textContent = 'Fișierul ales nu e un backup de comenzi.'; return; }
+  const before = orders.length;
+  const ok = await act('cmz_importa', {comenzi: Array.isArray(d) ? d : d.comenzi, stoc: Array.isArray(d.stoc) ? d.stoc : []});
+  $('state').hidden = false;
+  $('state').textContent = !ok ? 'Backup-ul nu s-a putut urca. Încearcă din nou.' : orders.length > before ? `Am adăugat ${orders.length - before} comenzi din backup.` : 'Backup-ul nu are comenzi noi.';
 });
 
-addEventListener('storage', e => {
-  if (e.key === K) { orders = load(K, []); renderList(); renderStock(); }
-  if (e.key === KS) { stoc = load(KS, stoc); renderStock(); updateSelects(); }
+/* ---- comenzi salvate doar pe acest dispozitiv (versiunea de dinainte) ---- */
+function checkLocal() {
+  const local = load(KL, []);
+  if (!Array.isArray(local) || !local.length || load(KUP, false)) return;
+  const nou = local.filter(o => o && o.id && !orders.some(x => x.id === o.id));
+  if (!nou.length) { keep(KUP, true); return; }
+  $('migTxt').textContent = `Pe acest dispozitiv ${nou.length === 1 ? 'este o comandă salvată' : 'sunt ' + nou.length + ' comenzi salvate'} înainte de link. Le urc în link, ca să le vadă toți?`;
+  $('mig').hidden = false;
+}
+$('migBtn').addEventListener('click', async () => {
+  $('migBtn').disabled = true;
+  const ok = await act('cmz_importa', {comenzi: load(KL, []), stoc: load(KLS, [])});
+  $('migBtn').disabled = false;
+  if (ok) { keep(KUP, true); $('mig').hidden = true; $('state').hidden = false; $('state').textContent = 'Comenzile de pe acest dispozitiv au fost urcate în link.'; }
+  else $('migTxt').textContent = 'Nu s-au putut urca acum. Încearcă din nou.';
+});
+$('migNo').addEventListener('click', () => { keep(KUP, true); $('mig').hidden = true; });
+
+$('share').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(location.origin + location.pathname + '#k=' + KEY); flash(b, 'Link copiat'); } catch (err) { flash(b, 'Nu s-a putut copia'); }
 });
 
-$('xStoc').addEventListener('click', e => {
-  exportSheet('stoc-' + today(), 'Stoc', ['Produs', 'Rămase (buc)', 'Vândute (buc)'], stoc.map(s => ({'Produs': s.p, 'Rămase (buc)': s.q, 'Vândute (buc)': sold(s.p)})), e.currentTarget);
-});
-
+/* ---- pornire ---- */
 fillForm(); renderStock(); renderList();
+if (!KEY) lock();
+else {
+  $('syncRow').hidden = false;
+  rpc('cmz_stare', {}).then(d => { apply(d); checkLocal(); }).catch(e => { handleErr(e); setTimeout(poll, 3000); });
+  setInterval(poll, 8000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  addEventListener('focus', poll);
+}
 }
 </script>
 </body>
