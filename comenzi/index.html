@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ff4a1c">
+<title>Comenzi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Comenzi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141110,#f4ede9);--mut:light-dark(#625b57,#b4a8a2);--acc:light-dark(#ff4a1c,#ff6a42);--soft:light-dark(#f6f2ef,#1c1512);--line:light-dark(#e3ddd9,#3a2e29);--fld:light-dark(#ffffff,#0c0806);--ok:light-dark(#1d7a4b,#5fd39a);--tile:light-dark(#ffffff,#120d0b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;min-height:44px;padding:10px 12px;background:var(--fld);border:1.5px solid var(--line);border-radius:8px}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{min-height:44px;border-radius:8px;cursor:pointer;border:1.5px solid var(--ink);background:none;padding:8px 14px;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.pri{background:var(--acc);border-color:var(--acc);color:#120d0b}
+.muted{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--acc);color:#120d0b}
+header .in{max-width:1240px;margin:0 auto;padding:26px 20px 22px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(40px,7vw,52px)}
+header p{margin:6px 0 0;font-weight:500}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.tile{background:var(--tile);color:var(--ink);border:0;border-radius:12px;padding:12px 18px;text-align:left;min-width:160px;flex:1 1 160px}
+.tile span{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+.tile b{display:block;font:800 clamp(28px,5vw,36px)/1.1 "Sofia Sans Condensed",sans-serif;margin-top:2px}
+.tile.due b{color:var(--acc)}
+.tile[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+</style>
+<header><div class="in">
+  <div><h1>Comenzi</h1><p>Clienta, adresa, produsele și banii, într-un singur loc.</p></div>
+  <div class="tiles" role="group" aria-label="Încasări">
+    <button type="button" class="tile" id="tIn" data-f="incasat" aria-pressed="false"><span>Efectiv încasat</span><b id="sIn">0 lei</b></button>
+    <button type="button" class="tile due" id="tDue" data-f="deincasat" aria-pressed="false"><span>De încasat</span><b id="sDue">0 lei</b></button>
+  </div>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:24px 20px 56px;display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.box{background:var(--soft);border-radius:14px;padding:20px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h2{font-size:30px}
+label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+label small{font-weight:400;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr) 44px;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.line select{grid-column:1/-1}
+.line button{padding:0;border-color:var(--line);color:var(--mut);background:var(--fld)}
+@media(min-width:520px){.line{grid-template-columns:minmax(0,1fr) 80px 62px 92px 44px;border:0;padding:0;margin-bottom:8px}.line select{grid-column:auto}}
+#add{width:100%;border-style:dashed;border-color:var(--mut);margin-top:2px}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 10px;align-items:end}
+.rest{margin:16px 0 0;padding:10px 12px;border-radius:8px;background:var(--fld);border:1.5px dashed var(--line);min-height:44px}
+.rest b{color:var(--acc)}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+#save{width:100%;margin-top:22px;font-size:17px}
+#msg{min-height:24px;margin:10px 0 0;font-weight:600}
+#msg.bad{color:var(--acc)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--fld);border:1.5px solid var(--line);border-radius:99px;padding:0 4px 0 14px;min-height:44px;font-weight:500}
+.chip button{border:0;min-height:40px;width:40px;padding:0;color:var(--mut)}
+.addp{display:flex;gap:8px}
+.addp button{flex:none}
+</style>
+<main>
+<section class="box" aria-labelledby="hNou">
+  <div class="fh"><h2 id="hNou">Comandă nouă</h2><button type="button" id="cancel" hidden>Renunță la editare</button></div>
+  <form id="f" novalidate>
+    <label for="nume">Nume clientă</label>
+    <input id="nume" autocomplete="off">
+    <div class="two">
+      <div><label for="tel">Telefon</label><input id="tel" type="tel" inputmode="tel" autocomplete="off"></div>
+      <div><label for="email">Email <small>(opțional)</small></label><input id="email" type="email" inputmode="email" autocomplete="off"></div>
+    </div>
+    <div class="two">
+      <div><label for="localitate">Localitate</label><input id="localitate" autocomplete="off" placeholder="ex. Galați"></div>
+      <div><label for="judet">Județ</label><select id="judet"></select></div>
+    </div>
+    <label for="adresa">Adresă <small>(stradă, nr., bloc, ap.)</small></label>
+    <textarea id="adresa" rows="2"></textarea>
+    <label for="cnp">CNP <small>(opțional, pentru factură)</small></label>
+    <input id="cnp" inputmode="numeric" autocomplete="off" maxlength="13">
+
+    <label id="lProd">Produse</label>
+    <div id="lines" role="group" aria-labelledby="lProd"></div>
+    <button type="button" id="add">+ Adaugă încă un produs</button>
+
+    <div class="money">
+      <div><label for="total">Suma totală (lei)</label><input id="total" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="avans">Avans (lei)</label><input id="avans" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <p class="hint" id="totHint">Totalul se calculează singur din prețuri; îl poți scrie și de mână.</p>
+    <p class="rest" id="rest" aria-live="polite">Rest de încasat: <b>0 lei</b></p>
+
+    <label for="obs">Observații <small>(opțional)</small></label>
+    <textarea id="obs" rows="2"></textarea>
+    <button class="pri" id="save" type="submit">Salvează comanda</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <details>
+    <summary>Modifică lista de produse</summary>
+    <div id="chips"></div>
+    <div class="addp"><input id="newP" placeholder="Produs nou, ex. Rochii" aria-label="Produs nou"><button type="button" id="addP">Adaugă</button></div>
+  </details>
+</section>
+
+<style>
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:8px;margin:12px 0 10px}
+.exp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.exp button{font-size:15px}
+.exp .pri{flex:1 1 220px}
+.note{font-size:14px;color:var(--mut);margin:6px 0 14px}
+#state{margin:14px 0}
+.ord{border-top:2px solid var(--ink);padding:14px 0 18px}
+.ord .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.ord h3{margin:0;font-size:20px;font-weight:600;line-height:1.3}
+.ord h3 small{font-weight:500;color:var(--mut);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--acc);color:#120d0b}
+.tag.ok{background:none;color:var(--ok);border:1.5px solid currentColor}
+.tag.inv{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.ord p{margin:4px 0}
+.addr{white-space:pre-line}
+.small{font-size:14px}
+.prods{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;padding:0;list-style:none}
+.prods li{background:var(--soft);border-radius:6px;padding:5px 11px;font-weight:500}
+.sums{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0;font-size:15px}
+.sums b{font-size:17px}
+.sums .due b{color:var(--acc)}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+label.ck{display:inline-flex;align-items:center;gap:10px;margin:0;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;font-weight:600;font-size:15px;cursor:pointer;background:var(--fld)}
+.ck input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--ok);flex:none}
+.ck:has(input:checked){border-color:var(--ok);color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{font-size:15px}
+.del{border-color:var(--line);color:var(--mut)}
+.del.arm{border-color:var(--acc);color:var(--acc)}
+</style>
+<section aria-labelledby="hList">
+  <h2 id="hList">Comenzi salvate</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Caută clientă, telefon" aria-label="Caută în comenzi">
+    <select id="fs" aria-label="Arată comenzile">
+      <option value="toate">Toate</option>
+      <option value="deincasat">De încasat</option>
+      <option value="incasat">Cu bani încasați</option>
+      <option value="nefact">Fără factură făcută</option>
+      <option value="nelivrat">Nelivrate</option>
+    </select>
+  </div>
+  <div class="exp">
+    <button type="button" class="pri" id="xOrd">Excel pentru SmartBill</button>
+    <button type="button" id="xCli">Clienți (Excel)</button>
+    <button type="button" id="xBak">Backup</button>
+    <button type="button" id="xRes">Restaurează</button>
+    <input type="file" id="resFile" accept=".json,application/json" hidden>
+  </div>
+  <p class="note">Excelul ia comenzile afișate acum în listă. Comenzile se păstrează pe acest dispozitiv; fă un backup din când în când.</p>
+  <p id="state" class="muted"></p>
+  <div id="list"></div>
+</section>
+</main>
+
+<script>
+{
+const K = 'avl-comenzi-v1', KP = 'avl-comenzi-produse', KD = 'avl-comenzi-draft';
+const DEF = ['Pantaloni', 'Cămăși', 'Jachete', 'Compleuri'];
+const JUDETE = ['Alba','Arad','Argeș','Bacău','Bihor','Bistrița-Năsăud','Botoșani','Brașov','Brăila','București','Buzău','Caraș-Severin','Călărași','Cluj','Constanța','Covasna','Dâmbovița','Dolj','Galați','Giurgiu','Gorj','Harghita','Hunedoara','Ialomița','Iași','Ilfov','Maramureș','Mehedinți','Mureș','Neamț','Olt','Prahova','Satu Mare','Sălaj','Sibiu','Suceava','Teleorman','Timiș','Tulcea','Vaslui','Vâlcea','Vrancea'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const num = v => {
+  let s = String(v ?? '').replace(/\s|lei/gi, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  const n = parseFloat(s); return isFinite(n) ? Math.round(n * 100) / 100 : 0;
+};
+const r2 = n => Math.round((+n || 0) * 100) / 100;
+const lei = n => r2(n).toLocaleString('ro-RO', {maximumFractionDigits: 2}) + ' lei';
+const pad = n => String(n).padStart(2, '0');
+const dZi = t => { const d = new Date(t); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
+const dOra = t => { try { return new Date(t).toLocaleString('ro-RO', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}); } catch (e) { return ''; } };
+const fields = ['nume', 'tel', 'email', 'localitate', 'judet', 'adresa', 'cnp', 'total', 'avans', 'obs'];
+const blank = () => ({id: null, nume:'', tel:'', email:'', localitate:'', judet:'', adresa:'', cnp:'', total:'', avans:'', obs:'', totalManual:false, linii:[{p:'', m:'', c:1, pr:''}]});
+
+let orders = load(K, []); if (!Array.isArray(orders)) orders = [];
+let produse = load(KP, DEF); if (!Array.isArray(produse) || !produse.length) produse = DEF.slice();
+let st = load(KD, null); if (!st || !Array.isArray(st.linii) || !st.linii.length) st = blank();
+let filt = 'toate', armed = null, armT = null, draftT = null;
+
+try { navigator.storage?.persist?.(); } catch (e) {}
+
+const restOf = o => Math.max(0, r2((o.total || 0) - (o.incasat || 0)));
+const prodTxt = p => `${p.cant} × ${p.produs}${p.marime ? ' (' + p.marime + ')' : ''}${p.pret ? ' · ' + lei(p.pret) : ''}`;
+
+function saveOrders() {
+  if (!keep(K, orders)) { say('Nu mai e loc de salvare pe acest dispozitiv. Fă un backup și șterge comenzi vechi.', 1); return false; }
+  return true;
+}
+function saveDraft() { clearTimeout(draftT); draftT = setTimeout(() => keep(KD, st), 300); }
+function say(t, bad, focusId) {
+  const m = $('msg'); m.textContent = t; m.classList.toggle('bad', !!bad);
+  if (focusId && $(focusId)) $(focusId).focus();
+}
+
+$('judet').innerHTML = '<option value="">Alege județul…</option>' + JUDETE.map(j => `<option>${j}</option>`).join('');
+
+function opts(sel) {
+  const list = !sel || produse.includes(sel) ? produse : [...produse, sel];
+  return '<option value="">Alege produsul…</option>' + list.map(p => `<option${p === sel ? ' selected' : ''}>${esc(p)}</option>`).join('');
+}
+function renderLines() {
+  const one = st.linii.length < 2;
+  $('lines').innerHTML = st.linii.map((l, i) => `<div class="line" data-i="${i}">
+    <select id="p${i}" data-k="p" aria-label="Produs ${i + 1}">${opts(l.p)}</select>
+    <input id="m${i}" data-k="m" placeholder="Mărime" aria-label="Mărime produs ${i + 1}" value="${esc(l.m)}">
+    <input id="c${i}" data-k="c" type="number" inputmode="numeric" min="1" placeholder="Buc." aria-label="Bucăți produs ${i + 1}" value="${esc(l.c)}">
+    <input id="r${i}" data-k="pr" inputmode="decimal" placeholder="Preț/buc" aria-label="Preț pe bucată produs ${i + 1}, lei" value="${esc(l.pr)}">
+    <button type="button" data-rm="${i}" aria-label="Scoate produsul ${i + 1}"${one ? ' disabled' : ''}>✕</button>
+  </div>`).join('');
+}
+function updateSelects() {
+  document.querySelectorAll('#lines select').forEach((s, i) => { if (st.linii[i]) s.innerHTML = opts(st.linii[i].p); });
+}
+function linesSum() {
+  return r2(st.linii.reduce((a, l) => a + (l.p ? Math.max(1, parseInt(l.c, 10) || 1) * num(l.pr) : 0), 0));
+}
+function syncMoney() {
+  const s = linesSum();
+  if (!st.totalManual) { st.total = s ? String(s).replace('.', ',') : ''; $('total').value = st.total; }
+  const rest = Math.max(0, r2(num(st.total) - num(st.avans)));
+  $('rest').innerHTML = `Rest de încasat: <b>${esc(lei(rest))}</b>`;
+  const priced = st.linii.some(l => l.p && num(l.pr));
+  $('totHint').textContent = st.totalManual && priced && s !== num(st.total)
+    ? `Atenție: prețurile produselor dau ${lei(s)}, iar totalul scris e ${lei(num(st.total))}.`
+    : 'Totalul se calculează singur din prețuri; îl poți scrie și de mână.';
+}
+function fillForm() {
+  fields.forEach(k => { $(k).value = st[k] ?? ''; });
+  renderLines(); syncMoney();
+  const ed = !!st.id;
+  $('hNou').textContent = ed ? 'Editezi comanda #' + (orders.find(o => o.id === st.id)?.nr ?? '') : 'Comandă nouă';
+  $('cancel').hidden = !ed;
+  $('save').textContent = ed ? 'Salvează modificările' : 'Salvează comanda';
+}
+
+fields.forEach(k => $(k).addEventListener('input', e => {
+  st[k] = e.target.value;
+  if (k === 'total') st.totalManual = e.target.value.trim() !== '';
+  if (k === 'total' || k === 'avans') syncMoney();
+  saveDraft();
+}));
+$('total').addEventListener('blur', () => { if (!st.totalManual) syncMoney(); });
+$('judet').addEventListener('change', e => { st.judet = e.target.value; saveDraft(); });
+
+$('lines').addEventListener('input', e => {
+  const row = e.target.closest('.line'), k = e.target.dataset.k;
+  if (!row || !k) return;
+  st.linii[+row.dataset.i][k] = e.target.value;
+  syncMoney(); saveDraft();
+});
+$('lines').addEventListener('change', e => {
+  const row = e.target.closest('.line'), k = e.target.dataset.k;
+  if (row && k) { st.linii[+row.dataset.i][k] = e.target.value; syncMoney(); saveDraft(); }
+});
+$('lines').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  st.linii.splice(+b.dataset.rm, 1);
+  if (!st.linii.length) st.linii.push({p:'', m:'', c:1, pr:''});
+  renderLines(); syncMoney(); saveDraft();
+});
+$('add').addEventListener('click', () => {
+  st.linii.push({p:'', m:'', c:1, pr:''});
+  renderLines(); saveDraft();
+  $('p' + (st.linii.length - 1)).focus();
+});
+$('cancel').addEventListener('click', () => { st = blank(); keep(KD, st); fillForm(); say(''); });
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const nume = st.nume.trim(), adresa = st.adresa.trim();
+  const linii = st.linii.filter(l => l.p).map(l => ({produs: l.p, marime: String(l.m || '').trim(), cant: Math.max(1, parseInt(l.c, 10) || 1), pret: num(l.pr)}));
+  if (!nume) return say('Scrie numele clientei.', 1, 'nume');
+  if (!adresa) return say('Scrie adresa.', 1, 'adresa');
+  if (!linii.length) return say('Alege cel puțin un produs din listă.', 1, 'p0');
+  const total = num(st.total), avans = num(st.avans);
+  if (avans > total && total > 0) return say('Avansul e mai mare decât suma totală.', 1, 'avans');
+  const base = {nume, tel: st.tel.trim(), email: st.email.trim(), cnp: st.cnp.trim(), localitate: st.localitate.trim(), judet: st.judet, adresa, obs: st.obs.trim(), produse: linii, total, avans};
+  const old = st.id ? orders.find(o => o.id === st.id) : null;
+  if (old) {
+    const paidAll = old.total > 0 && (old.incasat || 0) >= old.total;
+    Object.assign(old, base, {incasat: paidAll ? Math.max(total, avans) : avans, modificat: Date.now()});
+  } else {
+    const nr = orders.reduce((m, o) => Math.max(m, o.nr || 0), 0) + 1;
+    orders.unshift({id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nr, creat: Date.now(), ...base, incasat: avans, facturata: false});
+  }
+  if (!saveOrders()) return;
+  st = blank(); keep(KD, st); fillForm(); renderList();
+  say(old ? `Comanda #${old.nr} a fost actualizată.` : `Comanda pentru ${nume} a fost salvată.`);
+});
+
+function card(o) {
+  const rest = restOf(o), paid = o.total > 0 && rest === 0;
+  const pr = (o.produse || []).map(p => `<li>${esc(prodTxt(p))}</li>`).join('');
+  const loc = [o.localitate, o.judet && o.judet !== o.localitate ? 'jud. ' + o.judet : ''].filter(Boolean).join(', ');
+  const arm = armed === o.id;
+  return `<article class="ord" data-id="${esc(o.id)}">
+    <div class="top"><h3>${esc(o.nume)} <small>#${esc(o.nr)}</small></h3>
+      <div class="tags">${o.livrata ? '<span class="tag inv">Livrată</span>' : ''}${o.facturata ? '<span class="tag inv">Factură făcută</span>' : ''}${paid ? '<span class="tag ok">Încasat integral</span>' : o.total > 0 ? `<span class="tag">Rest ${esc(lei(rest))}</span>` : ''}</div></div>
+    <p class="addr">${esc(o.adresa)}${loc ? '\n' + esc(loc) : ''}</p>
+    ${o.tel || o.email ? `<p class="muted">${[o.tel ? 'Tel. ' + esc(o.tel) : '', esc(o.email)].filter(Boolean).join(' · ')}</p>` : ''}
+    <ul class="prods">${pr}</ul>
+    <div class="sums"><span>Total <b>${esc(lei(o.total))}</b></span><span>Avans <b>${esc(lei(o.avans))}</b></span><span>Încasat <b>${esc(lei(o.incasat))}</b></span><span class="due">De încasat <b>${esc(lei(rest))}</b></span></div>
+    ${o.obs ? `<p class="muted">${esc(o.obs)}</p>` : ''}
+    <p class="muted small">${esc(dOra(o.creat))}${o.incasatLa && paid ? ' · încasat ' + esc(dZi(o.incasatLa)) : ''}</p>
+    <div class="checks">
+      <label class="ck"><input type="checkbox" data-c="facturata"${o.facturata ? ' checked' : ''}> Factură făcută</label>
+      <label class="ck"><input type="checkbox" data-c="livrata"${o.livrata ? ' checked' : ''}> Livrată</label>
+    </div>
+    <div class="acts">
+      ${o.total > 0 ? `<button type="button" data-a="pay">${paid ? 'Anulează încasarea' : 'Încasat tot'}</button>` : ''}
+      <button type="button" data-a="cp">Copiază pentru factură</button>
+      <button type="button" data-a="ed">Editează</button>
+      <button type="button" data-a="del" class="del${arm ? ' arm' : ''}">${arm ? 'Sigur? Șterge' : 'Șterge'}</button>
+    </div>
+  </article>`;
+}
+
+function shownOrders() {
+  const q = $('q').value.trim().toLowerCase();
+  return orders.filter(o => {
+    if (filt === 'deincasat' && !(restOf(o) > 0)) return false;
+    if (filt === 'incasat' && !((o.incasat || 0) > 0)) return false;
+    if (filt === 'nefact' && o.facturata) return false;
+    if (filt === 'nelivrat' && o.livrata) return false;
+    return !q || [o.nume, o.tel, o.localitate, o.judet, o.adresa, '#' + o.nr].join(' ').toLowerCase().includes(q);
+  });
+}
+function renderList() {
+  $('sIn').textContent = lei(orders.reduce((a, o) => a + (o.incasat || 0), 0));
+  $('sDue').textContent = lei(orders.reduce((a, o) => a + restOf(o), 0));
+  $('fs').value = filt;
+  document.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.f === filt)));
+  const shown = shownOrders();
+  $('list').innerHTML = shown.map(card).join('');
+  $('state').textContent = !orders.length ? 'Nicio comandă încă. Prima apare aici după ce apeși „Salvează comanda”.' : !shown.length ? 'Nicio comandă pentru filtrul ales.' : '';
+  $('state').hidden = !$('state').textContent;
+}
+$('q').addEventListener('input', renderList);
+$('fs').addEventListener('change', e => { filt = e.target.value; renderList(); });
+document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => {
+  filt = filt === t.dataset.f ? 'toate' : t.dataset.f; renderList();
+  $('hList').scrollIntoView({behavior: 'smooth', block: 'start'});
+}));
+
+function invoiceText(o) {
+  const L = [
+    'Client: ' + o.nume,
+    'CNP: ' + (o.cnp || '-'),
+    'Telefon: ' + (o.tel || '-'),
+    o.email ? 'Email: ' + o.email : '',
+    'Adresă: ' + o.adresa.replace(/\n/g, ', '),
+    'Localitate: ' + (o.localitate || '-'),
+    'Județ: ' + (o.judet || '-'),
+    'Țara: România',
+    '',
+    'Produse:',
+    ...(o.produse || []).map((p, i) => `${i + 1}. ${p.produs}${p.marime ? ' mărimea ' + p.marime : ''} | ${p.cant} buc${p.pret ? ' | preț ' + lei(p.pret) + ' | valoare ' + lei(p.cant * p.pret) : ''}`),
+    '',
+    `Total: ${lei(o.total)} | Avans: ${lei(o.avans)} | Încasat: ${lei(o.incasat)} | Rest: ${lei(restOf(o))}`,
+    o.obs ? 'Observații: ' + o.obs : ''
+  ];
+  return L.filter((x, i) => x !== '' || L[i - 1] !== '').join('\n').trim();
+}
+function flash(b, t) { const old = b.textContent; b.textContent = t; setTimeout(() => { if (b.isConnected) b.textContent = old; }, 1600); }
+function disarm() {
+  clearTimeout(armT);
+  if (armed) {
+    const b = [...document.querySelectorAll('#list .ord')].find(a => a.dataset.id === armed)?.querySelector('[data-a=del]');
+    if (b) { b.textContent = 'Șterge'; b.classList.remove('arm'); }
+  }
+  armed = null;
+}
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const id = b.closest('.ord').dataset.id; const o = orders.find(x => x.id === id);
+  if (!o) return;
+  const a = b.dataset.a;
+  if (a === 'cp') {
+    try { await navigator.clipboard.writeText(invoiceText(o)); flash(b, 'Copiat'); } catch (err) { flash(b, 'Nu s-a putut copia'); }
+  } else if (a === 'pay') {
+    const paid = restOf(o) === 0;
+    o.incasat = paid ? (o.avans || 0) : o.total; o.incasatLa = paid ? null : Date.now();
+    saveOrders(); renderList();
+  } else if (a === 'ed') {
+    st = {id: o.id, nume: o.nume, tel: o.tel || '', email: o.email || '', localitate: o.localitate || '', judet: o.judet || '', adresa: o.adresa, cnp: o.cnp || '',
+      total: o.total ? String(o.total).replace('.', ',') : '', avans: o.avans ? String(o.avans).replace('.', ',') : '', obs: o.obs || '', totalManual: true,
+      linii: (o.produse || []).map(p => ({p: p.produs, m: p.marime || '', c: p.cant, pr: p.pret ? String(p.pret).replace('.', ',') : ''}))};
+    if (!st.linii.length) st.linii.push({p:'', m:'', c:1, pr:''});
+    keep(KD, st); fillForm(); say('');
+    $('hNou').scrollIntoView({behavior: 'smooth', block: 'start'}); $('nume').focus({preventScroll: true});
+  } else if (a === 'del') {
+    if (armed !== id) { disarm(); armed = id; b.textContent = 'Sigur? Șterge'; b.classList.add('arm'); armT = setTimeout(disarm, 4000); return; }
+    disarm();
+    orders = orders.filter(x => x.id !== id);
+    if (st.id === id) { st = blank(); keep(KD, st); fillForm(); }
+    saveOrders(); renderList();
+  }
+});
+
+$('list').addEventListener('change', e => {
+  const c = e.target.closest('input[data-c]'); if (!c) return;
+  const art = c.closest('.ord'); const o = orders.find(x => x.id === art.dataset.id); if (!o) return;
+  const k = c.dataset.c;
+  o[k] = c.checked; o[k + 'La'] = c.checked ? Date.now() : null;
+  saveOrders();
+  art.outerHTML = card(o);
+  [...document.querySelectorAll('#list .ord')].find(x => x.dataset.id === o.id)?.querySelector(`input[data-c="${k}"]`)?.focus();
+});
+
+function renderChips() {
+  $('chips').innerHTML = produse.map((p, i) => `<span class="chip">${esc(p)}<button type="button" data-rmp="${i}" aria-label="Scoate ${esc(p)} din listă"${produse.length < 2 ? ' disabled' : ''}>✕</button></span>`).join('');
+}
+function setProd(list) { produse = list; keep(KP, produse); renderChips(); updateSelects(); }
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-rmp]'); if (!b) return;
+  setProd(produse.filter((_, i) => i !== +b.dataset.rmp));
+});
+$('addP').addEventListener('click', () => {
+  const v = $('newP').value.trim(); if (!v) return;
+  $('newP').value = '';
+  if (!produse.some(p => p.toLowerCase() === v.toLowerCase())) setProd([...produse, v]);
+});
+$('newP').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('addP').click(); } });
+
+/* ---- export ---- */
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+function download(name, blob) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+let xlsxP = null;
+function xlsxLib() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  xlsxP = xlsxP || new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload = () => window.XLSX ? res(window.XLSX) : rej(); s.onerror = () => { xlsxP = null; rej(); };
+    document.head.appendChild(s);
+  });
+  return xlsxP;
+}
+async function exportSheet(file, sheet, cols, rows, btn) {
+  const old = btn.textContent; btn.disabled = true; btn.textContent = 'Se pregătește…';
+  try {
+    const X = await xlsxLib();
+    const ws = X.utils.json_to_sheet(rows, {header: cols});
+    ws['!cols'] = cols.map(c => ({wch: Math.max(10, Math.min(42, Math.max(c.length, ...rows.map(r => String(r[c] ?? '').length)) + 2))}));
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, sheet);
+    X.writeFile(wb, file + '.xlsx');
+  } catch (e) {
+    const q = v => { const s = typeof v === 'number' ? String(v).replace('.', ',') : String(v ?? ''); return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const csv = '\ufeff' + [cols.join(';'), ...rows.map(r => cols.map(c => q(r[c])).join(';'))].join('\r\n');
+    download(file + '.csv', new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+  }
+  btn.disabled = false; btn.textContent = old;
+}
+
+const ORD_COLS = ['Nr. comandă','Data','Client','CNP','Telefon','Email','Adresă','Localitate','Județ','Țara','Produs','Mărime','UM','Cantitate','Preț unitar (lei)','Valoare (lei)','Total comandă (lei)','Avans (lei)','Încasat (lei)','De încasat (lei)','Factură făcută','Livrată','Observații'];
+$('xOrd').addEventListener('click', e => {
+  const list = shownOrders().slice().sort((a, b) => (a.nr || 0) - (b.nr || 0));
+  if (!list.length) return flash(e.currentTarget, 'Nu sunt comenzi');
+  const rows = [];
+  list.forEach(o => (o.produse?.length ? o.produse : [{}]).forEach((p, i) => rows.push({
+    'Nr. comandă': o.nr, 'Data': dZi(o.creat), 'Client': o.nume, 'CNP': o.cnp || '', 'Telefon': o.tel || '', 'Email': o.email || '',
+    'Adresă': (o.adresa || '').replace(/\n/g, ', '), 'Localitate': o.localitate || '', 'Județ': o.judet || '', 'Țara': 'România',
+    'Produs': p.produs || '', 'Mărime': p.marime || '', 'UM': 'buc', 'Cantitate': p.cant || '',
+    'Preț unitar (lei)': p.pret || '', 'Valoare (lei)': p.pret ? r2(p.cant * p.pret) : '',
+    'Total comandă (lei)': i ? '' : o.total || 0, 'Avans (lei)': i ? '' : o.avans || 0,
+    'Încasat (lei)': i ? '' : o.incasat || 0, 'De încasat (lei)': i ? '' : restOf(o),
+    'Factură făcută': o.facturata ? 'Da' : 'Nu', 'Livrată': o.livrata ? 'Da' : 'Nu', 'Observații': i ? '' : o.obs || ''
+  })));
+  exportSheet('comenzi-' + today(), 'Comenzi', ORD_COLS, rows, e.currentTarget);
+});
+
+const CLI_COLS = ['Denumire','CIF/CNP','Adresă','Localitate','Județ','Țara','Telefon','Email'];
+$('xCli').addEventListener('click', e => {
+  const seen = new Map();
+  shownOrders().slice().sort((a, b) => (a.creat || 0) - (b.creat || 0)).forEach(o => {
+    const key = (o.nume + '|' + (o.tel || o.adresa)).toLowerCase();
+    seen.set(key, {'Denumire': o.nume, 'CIF/CNP': o.cnp || '', 'Adresă': (o.adresa || '').replace(/\n/g, ', '), 'Localitate': o.localitate || '', 'Județ': o.judet || '', 'Țara': 'România', 'Telefon': o.tel || '', 'Email': o.email || ''});
+  });
+  if (!seen.size) return flash(e.currentTarget, 'Nu sunt clienți');
+  exportSheet('clienti-' + today(), 'Clienti', CLI_COLS, [...seen.values()], e.currentTarget);
+});
+
+$('xBak').addEventListener('click', () => {
+  download('backup-comenzi-' + today() + '.json', new Blob([JSON.stringify({v: 1, salvat: Date.now(), produse, comenzi: orders}, null, 1)], {type: 'application/json'}));
+});
+$('xRes').addEventListener('click', () => $('resFile').click());
+$('resFile').addEventListener('change', async e => {
+  const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    const inc = Array.isArray(d) ? d : d.comenzi;
+    if (!Array.isArray(inc)) throw 0;
+    const have = new Set(orders.map(o => o.id));
+    const add = inc.filter(o => o && o.id && o.nume && !have.has(o.id));
+    orders = [...orders, ...add].sort((a, b) => (b.creat || 0) - (a.creat || 0));
+    if (Array.isArray(d.produse) && d.produse.length) setProd([...new Set([...produse, ...d.produse.map(String)])]);
+    saveOrders(); renderList();
+    $('state').hidden = false; $('state').textContent = add.length ? `Am adăugat ${add.length} comenzi din backup.` : 'Backup-ul nu are comenzi noi.';
+  } catch (err) { $('state').hidden = false; $('state').textContent = 'Fișierul ales nu e un backup de comenzi.'; }
+});
+
+addEventListener('storage', e => { if (e.key === K) { orders = load(K, []); renderList(); } });
+
+fillForm(); renderChips(); renderList();
+}
+</script>
+</body>
+</html>
